@@ -1,0 +1,19 @@
+{
+  "_aide": "Modifiez ce fichier directement sur GitHub (icône crayon ✏️) puis cliquez 'Commit changes' : le site public se met à jour en ~30 secondes sans toucher au code 3D !",
+  "defaultVehicle": "audi_a5_8t_27tdi_2009",
+  "defaultPaint": null,
+  "startInXRay": false,
+  "startEngineRunning": false,
+  "extraPaintSwatches": [
+    {
+      "name": "Bleu Sepang Nacré Audi Exclusive (LY5Q)",
+      "hex": "#1d4ed8"
+    }
+  ],
+  "partOverrides": {
+    "garrett_vgt_turbo": {
+      "torque": "Écrous goujons inconel : 25 Nm • Raccord huile : 22 Nm"
+    }
+  },
+  "customVehicles": []
+}

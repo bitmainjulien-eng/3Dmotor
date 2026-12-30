@@ -9638,17 +9638,23 @@
           this.registry.notify();
         });
 
-        // Built-in VAG Vehicle Switcher (Audi A5 2.7 V6 TDI MLB <-> VW Golf VI GTI 2.0 TSI PQ35)
+        // Built-in & Custom Config Vehicle Switcher (Audi A5 2.7 V6 TDI <-> VW Golf VI GTI <-> custom-config.json)
         const vehSelect = document.getElementById('select-builtin-vehicle');
         vehSelect.addEventListener('change', () => {
-          this.engine.loadBlueprintById(vehSelect.value);
+          const customBp = this.customJsonBlueprints?.get(vehSelect.value);
+          if (customBp) {
+            this.engine.importer.loadJSONBlueprint(customBp, vehSelect.value);
+          } else {
+            this.engine.loadBlueprintById(vehSelect.value);
+          }
+          this.applyPartOverrides(this.partOverrides);
           this.lastTreeStructureCount = -1;
           this.rebuildFilterPills();
           this.rebuildETKATree();
           this.rebuildVCDSFaultList();
           this.syncPaintSwatchHighlight(this.engine.simHooks?.engineMeta?.defaultPaint);
           this.syncUI();
-          showToast(`Architecture chargée : ${this.engine.currentBlueprint.title}`);
+          showToast(`Architecture chargée : ${customBp ? customBp.title : this.engine.currentBlueprint.title}`);
         });
 
         // VAG OEM Metallic Paint Swatches
@@ -10485,6 +10491,98 @@
           elVcdsVolt.textContent = s.engineRunning ? '14.2 V' : '12.6 V';
         }
       }
+      applyPartOverrides(overrides) {
+        if (!overrides || typeof overrides !== 'object') return;
+        for (const [partId, patch] of Object.entries(overrides)) {
+          const rec = this.registry.parts.get(partId);
+          if (!rec || !patch || typeof patch !== 'object') continue;
+          if (patch.name) rec.name = String(patch.name);
+          if (patch.oem) rec.oem = String(patch.oem);
+          if (patch.material) rec.material = String(patch.material);
+          if (patch.torque) rec.torque = String(patch.torque);
+          if (patch.role) rec.role = String(patch.role);
+        }
+      }
+
+      async loadExternalCustomConfig() {
+        this.customJsonBlueprints = new Map();
+        this.partOverrides = null;
+        try {
+          const res = await fetch(`./custom-config.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) return;
+          const cfg = await res.json();
+          if (!cfg || typeof cfg !== 'object') return;
+
+          // 1. Extra custom paint swatches
+          if (Array.isArray(cfg.extraPaintSwatches)) {
+            const swatchWrap = document.getElementById('paint-swatches');
+            for (const sw of cfg.extraPaintSwatches) {
+              if (!sw?.hex) continue;
+              const dot = document.createElement('span');
+              dot.className = 'paint-dot';
+              dot.dataset.paint = sw.hex;
+              dot.style.background = sw.hex;
+              dot.title = sw.name || sw.hex;
+              dot.addEventListener('click', () => {
+                this.engine.setBodyPaintColor(sw.hex);
+                this.syncPaintSwatchHighlight(sw.hex);
+                showToast(`Teinte carrosserie appliquée : ${dot.title}`);
+              });
+              swatchWrap.appendChild(dot);
+            }
+          }
+
+          // 2. Register custom JSON vehicle blueprints in top dropdown
+          const vehSelect = document.getElementById('select-builtin-vehicle');
+          if (Array.isArray(cfg.customVehicles)) {
+            for (const cv of cfg.customVehicles) {
+              if (!cv?.id || !cv?.blueprint) continue;
+              this.customJsonBlueprints.set(cv.id, cv.blueprint);
+              const opt = document.createElement('option');
+              opt.value = cv.id;
+              opt.textContent = cv.label || cv.blueprint.title || cv.id;
+              vehSelect.appendChild(opt);
+            }
+          }
+
+          // 3. Default vehicle override
+          if (cfg.defaultVehicle && cfg.defaultVehicle !== this.engine.currentBlueprint?.id) {
+            if (this.customJsonBlueprints.has(cfg.defaultVehicle)) {
+              vehSelect.value = cfg.defaultVehicle;
+              this.engine.importer.loadJSONBlueprint(this.customJsonBlueprints.get(cfg.defaultVehicle), cfg.defaultVehicle);
+            } else if (BUILTIN_BLUEPRINTS[cfg.defaultVehicle]) {
+              vehSelect.value = cfg.defaultVehicle;
+              this.engine.loadBlueprintById(cfg.defaultVehicle);
+            }
+          }
+
+          // 4. Part OEM/datasheet overrides
+          if (cfg.partOverrides) {
+            this.partOverrides = cfg.partOverrides;
+            this.applyPartOverrides(this.partOverrides);
+          }
+
+          // 5. Default startup paint, X-Ray & engine running flags
+          if (cfg.defaultPaint) {
+            this.engine.setBodyPaintColor(cfg.defaultPaint);
+            this.syncPaintSwatchHighlight(cfg.defaultPaint);
+          }
+          if (cfg.startInXRay === true) {
+            this.registry.globalXRay = true;
+          }
+          if (cfg.startEngineRunning === true) {
+            this.engine.sim.engineRunning = true;
+          }
+
+          this.lastTreeStructureCount = -1;
+          this.rebuildFilterPills();
+          this.rebuildETKATree();
+          this.rebuildVCDSFaultList();
+          this.syncUI();
+        } catch (_) {
+          // Optional config file: silently ignore when opened via file:// or offline
+        }
+      }
     }
 
     /* ============================================================================
@@ -10496,6 +10594,7 @@
     const ui = new CADUIController(engine3D);
     ui.syncUI();
     ui.rebuildVCDSFaultList();
+    ui.loadExternalCustomConfig();
 
     let lastTime = performance.now();
     let frameAcc = 0;
