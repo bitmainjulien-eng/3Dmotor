@@ -1157,6 +1157,214 @@
       border-color: var(--accent-cyan);
       color: #061018;
     }
+    .gear-btn.tiptronic-btn {
+      width: 20px;
+      background: #1d2432;
+      color: var(--accent-amber);
+    }
+    .gear-btn.tiptronic-btn.active {
+      background: var(--accent-amber);
+      border-color: var(--accent-amber);
+      color: #090d14;
+    }
+    .gear-readout-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      height: 23px;
+      padding: 0 7px;
+      margin-left: 3px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    /* 3D Projected Chemical Reaction Callouts & Chemistry Lab Drawer */
+    #chem-callouts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 22;
+      overflow: hidden;
+      display: none;
+    }
+    #chem-callouts-layer.active {
+      display: block;
+    }
+    .chem-callout {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      cursor: pointer;
+      padding: 5px 8px;
+      background: rgba(9, 14, 22, 0.90);
+      border: 1px solid rgba(0, 210, 255, 0.65);
+      border-left: 3px solid var(--chem-color, #00d2ff);
+      border-radius: 5px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      max-width: 245px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .chem-callout:hover,
+    .chem-callout.selected {
+      border-color: #38bdf8;
+      box-shadow: 0 0 16px rgba(0, 210, 255, 0.42);
+      z-index: 26;
+    }
+    .chem-callout::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -7px;
+      transform: translateX(-50%);
+      border-width: 7px 6px 0 6px;
+      border-style: solid;
+      border-color: rgba(0, 210, 255, 0.7) transparent transparent transparent;
+    }
+    .chem-co-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chem-co-eq {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #7dd3fc;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chem-co-live {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: #34d399;
+      margin-top: 2px;
+    }
+
+    #chemistry-drawer {
+      position: fixed;
+      top: calc(var(--header-height) + 12px);
+      left: calc(var(--panel-width-left) + 14px);
+      width: min(450px, calc(100vw - 32px));
+      max-height: calc(100vh - 210px);
+      z-index: 38;
+      display: none;
+      flex-direction: column;
+      background: rgba(11, 16, 24, 0.95);
+      border: 1px solid #00d2ff;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+    }
+    #chemistry-drawer.open {
+      display: flex;
+    }
+    .chem-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: linear-gradient(90deg, #101b2b, #142236);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .chem-drawer-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      letter-spacing: 0.03em;
+    }
+    .chem-drawer-body {
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .chem-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .chem-stat-box {
+      padding: 5px 7px;
+      background: #0a0e15;
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+    }
+    .chem-stat-lbl {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .chem-stat-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-top: 1px;
+    }
+    .chem-reaction-card {
+      padding: 7px 9px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--chem-color, #00d2ff);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .chem-reaction-card:hover,
+    .chem-reaction-card.active {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 210, 255, 0.08);
+    }
+    .chem-rc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .chem-rc-temp {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent-amber);
+    }
+    .chem-rc-formula {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #7dd3fc;
+      background: rgba(6, 11, 18, 0.72);
+      padding: 4px 6px;
+      border-radius: 3px;
+      margin-top: 4px;
+      overflow-x: auto;
+    }
+    .chem-rc-metrics {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #34d399;
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
 
     .dtc-count-pill {
       display: inline-flex;
@@ -1343,6 +1551,7 @@
   <div id="viewport-container">
     <canvas id="webgl-canvas"></canvas>
   </div>
+  <div id="chem-callouts-layer" aria-label="Étiquettes 3D des réactions chimiques"></div>
 
   <!-- Top CAD Header -->
   <header id="top-header">
@@ -1355,7 +1564,7 @@
       </svg>
       <div class="title-group">
         <h1 id="vehicle-title">AUDI A5 COUPÉ (TYP 8T / B8) — 2.7 V6 TDI 190 CH (2009)</h1>
-        <div class="title-subtitle" id="vehicle-subtitle">MOTEUR CAMA / CGKA • 2698 CM³ V6 90° • LONGITUDINAL AV • PLATEFORME MLB</div>
+        <div class="title-subtitle" id="vehicle-subtitle">MOTEUR CAMA / CGKA • 2698 CM³ V6 90° • BOÎTE AUTO MULTITRONIC 0AW (8V) • PLATEFORME MLB</div>
       </div>
     </div>
 
@@ -1374,8 +1583,9 @@
 
     <div class="header-actions">
       <select id="select-builtin-vehicle" class="cad-select" title="Sélectionner un véhicule VAG modélisé">
-        <option value="audi_a5_8t_27tdi_2009">Audi A5 Coupé 2.7 V6 TDI (MLB)</option>
-        <option value="vw_golf6_gti_20tsi_2009">VW Golf VI GTI 2.0 TSI (PQ35)</option>
+        <option value="audi_a5_8t_27tdi_2009">Audi A5 Coupé 2.7 V6 TDI Auto (MLB)</option>
+        <option value="vw_golf6_gti_20tsi_2009">VW Golf VI GTI 2.0 TSI DSG6 (PQ35)</option>
+        <option value="audi_r8_v10_blender">Audi R8 5.2 FSI V10 Quattro (Blender)</option>
       </select>
       <button id="btn-vcds-toggle" class="cad-btn" title="Ouvrir la valise de diagnostic VAG-COM / VCDS OBD-II & Simulateur de pannes">
         <span>OBD-II / VCDS</span>
@@ -1558,16 +1768,16 @@
           <span class="mono-readout" id="val-rpm" style="min-width:82px;">0 tr/min</span>
         </div>
 
-        <div class="gear-box-strip" id="gear-selector" title="Engager un rapport de boîte 6 vitesses (entraîne pignonnerie, cardans et roues)">
-          <span class="dock-label" style="padding:0 4px; font-size:10px;">BOÎTE</span>
-          <button class="gear-btn" data-gear="R">R</button>
-          <button class="gear-btn active" data-gear="N">N</button>
-          <button class="gear-btn" data-gear="1">1</button>
-          <button class="gear-btn" data-gear="2">2</button>
-          <button class="gear-btn" data-gear="3">3</button>
-          <button class="gear-btn" data-gear="4">4</button>
-          <button class="gear-btn" data-gear="5">5</button>
-          <button class="gear-btn" data-gear="6">6</button>
+        <div class="gear-box-strip" id="gear-selector" title="Boîte Automatique Multitronic 0AW (8 rapports) / DSG6 : P (Parking), R, N, D (Drive auto), S (Sport auto) + Séquentiel Tiptronic (- / +)">
+          <span class="dock-label" id="gearbox-type-label" style="padding:0 4px; font-size:10px;">AUTO 0AW</span>
+          <button class="gear-btn active" data-gear="P" title="Parking (Cliquet mécanique verrouillé)">P</button>
+          <button class="gear-btn" data-gear="R" title="Marche Arrière hydraulique">R</button>
+          <button class="gear-btn" data-gear="N" title="Point Mort (Neutre)">N</button>
+          <button class="gear-btn" data-gear="D" title="Drive Automatique (Variation continue / Passage auto des rapports)">D</button>
+          <button class="gear-btn" data-gear="S" title="Programme Sport Dynamique (Régimes élevés & rétrogradage actif)">S</button>
+          <button class="gear-btn tiptronic-btn" id="btn-gear-minus" title="Tiptronic Rétrograder (M−)">−</button>
+          <button class="gear-btn tiptronic-btn" id="btn-gear-plus" title="Tiptronic Rapport supérieur (M+)">+</button>
+          <span class="gear-readout-pill" id="gear-live-readout">P • LOCK</span>
         </div>
 
         <div class="live-metrics">
@@ -1579,8 +1789,11 @@
       </div>
 
       <div class="sim-group">
-        <button id="btn-sim-cutaway" class="cad-btn" title="Coupe transversale bloc/boîte avec visualisation 4-temps de l'injection et de la combustion">
+        <button id="btn-sim-cutaway" class="cad-btn" title="Coupe transversale bloc/boîte avec visualisation 4-temps de l'injection et du variateur Multitronic">
           ◈ Coupe & Combustion
+        </button>
+        <button id="btn-sim-chemistry" class="cad-btn" title="Visualiser en 3D les réactions chimiques en temps réel (Combustion, NOx/EGR, Catalyseur DOC, Suies FAP, Batterie Pb/H2SO4, R134a)">
+          ⚗ Réactions Chimiques
         </button>
         <button id="btn-sim-ac" class="cad-btn" title="Embrayer le compresseur de climatisation R134a">
           ❄ AC OFF
@@ -1598,7 +1811,7 @@
           <span class="mono-readout" id="val-steering" style="min-width:34px;">0°</span>
         </div>
 
-        <button id="btn-sim-brake" class="cad-btn" title="Actionner la pédale de frein (serrage étriers + feux stop)">
+        <button id="btn-sim-brake" class="cad-btn" title="Actionner la pédale de frein (serrage étriers + feux stop + rétrogradage auto)">
           ● Pédale Frein
         </button>
         <button id="btn-sim-audio" class="cad-btn active" title="Activer / Couper la synthèse sonore moteur Web Audio">
@@ -1607,6 +1820,38 @@
       </div>
     </div>
   </footer>
+
+  <!-- Real-Time 3D Chemical & Thermodynamic Reactions Laboratory Drawer -->
+  <section id="chemistry-drawer" aria-label="Laboratoire des réactions chimiques temps réel">
+    <div class="chem-drawer-header">
+      <div class="chem-drawer-title">⚗ LABORATOIRE CHIMIQUE & THERMODYNAMIQUE 3D</div>
+      <div style="display:flex; gap:5px;">
+        <button id="btn-chem-regen-dpf" class="mini-btn active" title="Déclencher une post-injection active à 620°C pour oxyder les suies de carbone piégées dans le FAP (C + O2 -> CO2)">🔥 Régénérer FAP 620°C</button>
+        <button id="btn-chem-close" class="mini-btn">✕</button>
+      </div>
+    </div>
+    <div class="chem-drawer-body">
+      <div class="chem-summary-bar">
+        <div class="chem-stat-box">
+          <div class="chem-stat-lbl">Richesse λ</div>
+          <div class="chem-stat-val" id="chem-val-lambda">∞</div>
+        </div>
+        <div class="chem-stat-box">
+          <div class="chem-stat-lbl">Flux CO₂</div>
+          <div class="chem-stat-val" id="chem-val-co2">0.0 g/s</div>
+        </div>
+        <div class="chem-stat-box">
+          <div class="chem-stat-lbl">NOx / EGR</div>
+          <div class="chem-stat-val" id="chem-val-nox">0 ppm</div>
+        </div>
+        <div class="chem-stat-box">
+          <div class="chem-stat-lbl">Suies FAP</div>
+          <div class="chem-stat-val" id="chem-val-soot">8.4 g</div>
+        </div>
+      </div>
+      <div id="chem-reactions-list"></div>
+    </div>
+  </section>
 
   <!-- VAG-COM / VCDS OBD-II Diagnostic & Fault Simulation Console -->
   <section id="vcds-modal" aria-label="Console de diagnostic VAG-COM VCDS OBD-II">
@@ -3156,7 +3401,7 @@
     const VehicleBlueprint_AudiA5_27TDI = {
       id: 'audi_a5_8t_27tdi_2009',
       title: 'AUDI A5 COUPÉ (TYP 8T / B8) — 2.7 V6 TDI 190 CH (2009)',
-      subtitle: 'MOTEUR CAMA / CGKA • 2698 CM³ V6 90° • CHAÎNES AR • LONGITUDINAL AV (MLB)',
+      subtitle: 'MOTEUR CAMA / CGKA • 2698 CM³ V6 90° • BOÎTE AUTO MULTITRONIC 0AW (8V) • PLATEFORME MLB',
 
       // Coordonnées véhicule (mètres) : +Z = Avant, -Z = Arrière, +X = Gauche (Conducteur), -X = Droite, Y=0 Sol
       cameraPresets: {
@@ -4825,13 +5070,13 @@
           explodeVec: new THREE.Vector3(0, 0, -0.45)
         });
 
-        // Longitudinal Gearbox (Boîte 6 rapports 0B1 / Multitronic 0AW avec différentiel avant intégré MLB)
+        // Longitudinal Automatic Gearbox: Audi Multitronic 0AW (VL381 — Continuous Variator + 8-Speed Tiptronic + Integrated MLB Front Diff)
         const gearboxGrp = new THREE.Group();
-        gearboxGrp.position.set(0, ENG_Y - 0.02, 0.98); // spans Z = 1.29 back to Z = 0.65
+        gearboxGrp.position.set(0, ENG_Y - 0.02, 0.98); // spans Z = 1.29 back to Z = 0.62
 
-        // Bellhousing (cloche d'embrayage/volant)
+        // Ribbed die-cast Bellhousing (cloche convertisseur/volant bi-masse)
         const bell = new THREE.Mesh(
-          cad.createChamferCylinder(0.185, 0.135, 0.22, 0.008, 28),
+          cad.createChamferCylinder(0.188, 0.142, 0.22, 0.008, 32),
           M.castAluminum
         );
         bell.rotation.x = Math.PI / 2;
@@ -4839,100 +5084,228 @@
         bell.castShadow = true;
         gearboxGrp.add(bell);
 
-        // Ribbed main gearbox casing + MLB forward front-axle differential housing
+        // Circumferential structural casting ribs on 0AW casing
+        for (let rz = -0.24; rz <= 0.16; rz += 0.08) {
+          const rib = new THREE.Mesh(
+            new THREE.TorusGeometry(rz > 0 ? 0.148 : 0.128, 0.0055, 8, 28),
+            M.darkAluminum
+          );
+          rib.position.z = rz;
+          gearboxGrp.add(rib);
+        }
+
+        // Main Multitronic 0AW Variator Housing (tapered dual-axis profile)
         const mainCase = new THREE.Mesh(
-          cad.createChamferCylinder(0.132, 0.095, 0.44, 0.01, 22),
+          cad.createChamferCylinder(0.140, 0.112, 0.44, 0.012, 28),
           M.castAluminum
         );
         mainCase.rotation.x = Math.PI / 2;
-        mainCase.position.z = -0.10;
+        mainCase.position.z = -0.09;
         gearboxGrp.add(mainCase);
 
-        // Integrated Front Differential lateral bulge (near Z_world = 1.375 / 1.22!)
+        // Lower ATF Sump Pan (carter d'huile hydraulique ATF G 052 516)
+        const atfPan = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.036, 0.36), M.blackComposite);
+        atfPan.position.set(0, -0.128, -0.06);
+        gearboxGrp.add(atfPan);
+
+        // Integrated MLB Forward Front-Axle Differential Housing (near Z_world = 1.22..1.375)
         const diffHousing = new THREE.Mesh(
-          cad.createChamferCylinder(0.096, 0.096, 0.29, 0.008, 22),
+          cad.createChamferCylinder(0.098, 0.098, 0.30, 0.008, 24),
           M.castAluminum
         );
         diffHousing.rotation.z = Math.PI / 2;
         diffHousing.position.set(0, -0.05, 0.23);
         gearboxGrp.add(diffHousing);
 
-        // Gear selector rod + cabin gearshift lever tower
-        const shiftRod = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.42, 10), M.machinedSteel);
-        shiftRod.rotation.x = Math.PI / 2;
-        shiftRod.position.set(0, 0.12, -0.35);
-        gearboxGrp.add(shiftRod);
+        // External cartridge ATF oil filter mounted on top-left of 0AW housing
+        const atfFilter = new THREE.Mesh(
+          cad.createChamferCylinder(0.026, 0.026, 0.11, 0.004, 18),
+          M.darkAluminum
+        );
+        atfFilter.rotation.x = Math.PI / 2;
+        atfFilter.position.set(0.11, 0.085, 0.02);
+        gearboxGrp.add(atfFilter);
+
+        // Multifunction Range Selector Lever & Bowden Cable (P-R-N-D-S)
+        const selectorArm = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.075, 0.028), M.zincBolt);
+        selectorArm.position.set(0.128, 0.01, -0.16);
+        gearboxGrp.add(selectorArm);
 
         addPart(root, gearboxGrp, {
           id: 'longitudinal_gearbox',
-          name: 'Carter de Boîte de vitesses longitudinale traction (6 rapports 0B1 / Multitronic 0AW)',
-          nameEn: 'Longitudinal transmission gearbox housing front differential MLB',
-          oem: '0B1 300 040 L / 0AW 300 045 H',
+          name: 'Carter de Boîte Automatique Multitronic 0AW (VL381 — 8 rapports Tiptronic & Différentiel AV MLB)',
+          nameEn: 'Audi Multitronic 0AW automatic CVT longitudinal transmission housing front differential',
+          oem: '0AW 300 045 H / 0AW 301 103 AK',
           system: 'engine',
-          subAssembly: 'Transmission Longitudinale Traction',
-          material: 'Carter magnésium / alliage d\'aluminium nervuré',
-          torque: 'Boulons tour de boîte M12 : 85 Nm',
-          role: 'Architecture spécifique Audi MLB : carter logeant la pignonnerie 6 rapports et le différentiel avant avancé près du volant moteur (passe en transparence en mode Coupe).',
+          subAssembly: 'Boîte Automatique Multitronic 0AW',
+          material: 'Alliage magnésium/aluminium coulé sous pression nervuré + carter ATF composite',
+          torque: 'Boulons tour de boîte M12 : 85 Nm / Bouchon ATF : 30 Nm',
+          role: 'Boîte automatique longitudinale Audi Multitronic 0AW encaissant les 400 Nm du 2.7 V6 TDI sans aucune rupture de couple grâce à son variateur continu piloté et ses 8 rapports virtuels Tiptronic.',
           explodeVec: new THREE.Vector3(0, -0.22, -0.58)
         });
 
-        // Internal Animated 6-Speed 0B1 Gearbox Gearset (Input Shaft, Output Shaft, 6 Gear Pairs + Reverse, 3 Sliding Synchros & Diff Ring Gear)
+        // Detachable Rear Electro-Hydraulic Mechatronic ECU J217 (Calculateur & Bloc Hydraulique Multitronic J217)
+        const mechaGrp = new THREE.Group();
+        mechaGrp.position.set(0, ENG_Y - 0.02, 0.63);
+        const mechaEndCap = new THREE.Mesh(
+          cad.createChamferCylinder(0.108, 0.096, 0.095, 0.008, 24),
+          M.darkAluminum
+        );
+        mechaEndCap.rotation.x = Math.PI / 2;
+        mechaGrp.add(mechaEndCap);
+        const valveBodyBlock = new THREE.Mesh(new THREE.BoxGeometry(0.155, 0.145, 0.055), M.castAluminum);
+        valveBodyBlock.position.z = 0.04;
+        mechaGrp.add(valveBodyBlock);
+        const canRoundPlug = new THREE.Mesh(cad.createChamferCylinder(0.022, 0.022, 0.042, 0.003, 16), M.blackComposite);
+        canRoundPlug.rotation.x = Math.PI / 2;
+        canRoundPlug.position.set(0.045, 0.03, -0.055);
+        mechaGrp.add(canRoundPlug);
+
+        addPart(root, mechaGrp, {
+          id: 'multitronic_mechatronic_j217',
+          name: 'Unité Mécatronique Électro-Hydraulique Multitronic J217 (Calculateur & Tiroirs proportionnels)',
+          nameEn: 'Multitronic 0AW electro-hydraulic mechatronic control unit J217 valve body',
+          oem: '0AW 927 156 K / 0AW 325 031',
+          system: 'engine',
+          subAssembly: 'Boîte Automatique Multitronic 0AW',
+          material: 'Bloc aluminium usiné CNC + électrovannes N88/N215/N216 + ECU haute température',
+          torque: 'Vis Torx T30 carter arrière : 10 Nm + 45°',
+          role: 'Module la pression hydraulique (jusqu\'à 65 bars) dans les vérins des poulies coniques du variateur et pilote le patinage de l\'embrayage multidisque humide au démarrage (modes P, R, N, D, S et M1..M8).',
+          explodeVec: new THREE.Vector3(0, -0.14, -0.82),
+          extractAxis: new THREE.Vector3(0, 0, -1),
+          extractDist: 0.28
+        });
+
+        // Internal Animated Multitronic 0AW Variator: Wet Multi-Plate Clutch, Planetary Reversing Set, Sliding Conical Sheaves, LuK Link-Plate Chain & Parking Lock Pawl!
         const gearsetGrp = new THREE.Group();
         gearsetGrp.position.set(0, ENG_Y - 0.02, 0.98);
 
+        // 1. Primary Input Shaft + 7-Plate Wet Clutch Basket + Planetary Reversing Gearset
         const priRotor = new THREE.Group();
-        priRotor.position.set(0, 0.032, -0.04);
-        priRotor.add(new THREE.Mesh(
-          cad.createChamferCylinder(0.015, 0.015, 0.44, 0.002, 16),
+        priRotor.position.set(0, 0.040, -0.03);
+        const priShaft = new THREE.Mesh(
+          cad.createChamferCylinder(0.015, 0.015, 0.45, 0.002, 18),
           M.machinedSteel
-        ));
-        priRotor.children[0].rotation.x = Math.PI / 2;
+        );
+        priShaft.rotation.x = Math.PI / 2;
+        priRotor.add(priShaft);
 
+        // Wet Multi-Plate Forward/Reverse Clutch Drum (Embrayage multidisque humide 7 disques)
+        const wetClutchDrum = new THREE.Mesh(
+          cad.createSprocketGeo(0.056, 0.020, 28, 0.052, 0.0025),
+          M.goldAnodized
+        );
+        wetClutchDrum.position.z = 0.145;
+        priRotor.add(wetClutchDrum);
+
+        // Planetary Reversing Ring Gear (Inversion Marche AV / Marche AR)
+        const planetRing = new THREE.Mesh(
+          cad.createSprocketGeo(0.048, 0.026, 24, 0.026, 0.003),
+          M.forgedSteel
+        );
+        planetRing.position.z = 0.092;
+        priRotor.add(planetRing);
+
+        // Primary Variator Conical Sheaves (Fixed front cone + Hydraulically sliding rear cone!)
+        const priFixedCone = new THREE.Mesh(
+          cad.createChamferCylinder(0.074, 0.022, 0.036, 0.002, 32),
+          M.machinedSteel
+        );
+        priFixedCone.rotation.x = Math.PI / 2;
+        priFixedCone.position.z = -0.012;
+        priRotor.add(priFixedCone);
+
+        const priSlidingCone = new THREE.Mesh(
+          cad.createChamferCylinder(0.022, 0.074, 0.038, 0.002, 32),
+          M.forgedSteel
+        );
+        priSlidingCone.rotation.x = Math.PI / 2;
+        priSlidingCone.position.z = -0.072; // dynamically slides along Z with CVT ratio!
+        priRotor.add(priSlidingCone);
+
+        // 2. Secondary Output Variator Shaft + Opposing Conical Sheaves + Parking Lock Gear
         const secRotor = new THREE.Group();
-        secRotor.position.set(0, -0.044, -0.02);
-        secRotor.add(new THREE.Mesh(
-          cad.createChamferCylinder(0.016, 0.016, 0.48, 0.002, 16),
+        secRotor.position.set(0, -0.048, -0.03);
+        const secShaft = new THREE.Mesh(
+          cad.createChamferCylinder(0.016, 0.016, 0.50, 0.002, 18),
           M.machinedSteel
-        ));
-        secRotor.children[0].rotation.x = Math.PI / 2;
+        );
+        secShaft.rotation.x = Math.PI / 2;
+        secRotor.add(secShaft);
 
-        // 6 Helical Gear Pairs + Reverse Pair along Z (-0.20 to +0.11)
-        const gearPairsSpec = [
-          { z:  0.10, r1: 0.022, r2: 0.054, teeth1: 15, teeth2: 34 }, // 1st gear (3.67:1)
-          { z:  0.05, r1: 0.028, r2: 0.048, teeth1: 19, teeth2: 30 }, // 2nd gear (2.05:1)
-          { z: -0.01, r1: 0.034, r2: 0.042, teeth1: 23, teeth2: 27 }, // 3rd gear (1.37:1)
-          { z: -0.06, r1: 0.038, r2: 0.038, teeth1: 25, teeth2: 25 }, // 4th gear (1.03:1)
-          { z: -0.12, r1: 0.043, r2: 0.033, teeth1: 28, teeth2: 22 }, // 5th gear (0.80:1)
-          { z: -0.17, r1: 0.047, r2: 0.029, teeth1: 31, teeth2: 19 }, // 6th gear (0.66:1)
-          { z:  0.14, r1: 0.020, r2: 0.052, teeth1: 14, teeth2: 33 }  // Reverse (with idler)
-        ];
-        for (const gp of gearPairsSpec) {
-          const g1 = new THREE.Mesh(cad.createSprocketGeo(gp.r1, 0.014, gp.teeth1, 0.015, 0.0035), M.forgedSteel);
-          g1.position.z = gp.z + 0.04;
-          priRotor.add(g1);
+        const secFixedCone = new THREE.Mesh(
+          cad.createChamferCylinder(0.022, 0.076, 0.036, 0.002, 32),
+          M.machinedSteel
+        );
+        secFixedCone.rotation.x = Math.PI / 2;
+        secFixedCone.position.z = -0.076;
+        secRotor.add(secFixedCone);
 
-          const g2 = new THREE.Mesh(cad.createSprocketGeo(gp.r2, 0.015, gp.teeth2, 0.015, 0.0035), M.forgedSteel);
-          g2.position.z = gp.z + 0.02;
-          secRotor.add(g2);
-        }
+        const secSlidingCone = new THREE.Mesh(
+          cad.createChamferCylinder(0.076, 0.022, 0.038, 0.002, 32),
+          M.forgedSteel
+        );
+        secSlidingCone.rotation.x = Math.PI / 2;
+        secSlidingCone.position.z = -0.016; // dynamically slides opposite to priSlidingCone!
+        secRotor.add(secSlidingCone);
 
-        // 3 Sliding Bronze/Gold BorgWarner Synchronizer Sleeves (1-2, 3-4, 5-6)
-        const synchroSleeves = [];
-        for (const sz of [0.095, -0.015, -0.125]) {
-          const sleeve = new THREE.Mesh(
-            cad.createSprocketGeo(0.032, 0.016, 18, 0.020, 0.0025),
-            M.goldAnodized
-          );
-          sleeve.position.z = sz;
-          secRotor.add(sleeve);
-          synchroSleeves.push({ mesh: sleeve, baseZ: sz });
-        }
+        // Notched Parking Lock Wheel on Secondary Shaft (Roue de blocage Parking P)
+        const parkLockWheel = new THREE.Mesh(
+          cad.createSprocketGeo(0.052, 0.020, 14, 0.018, 0.006),
+          M.forgedSteel
+        );
+        parkLockWheel.position.z = -0.155;
+        secRotor.add(parkLockWheel);
 
-        // Front Differential Helical Ring Gear (Couronne de différentiel avant à Z = +0.23)
+        // Helical Final-Drive Pinion on Front of Secondary Shaft
+        const finalPinion = new THREE.Mesh(
+          cad.createSprocketGeo(0.034, 0.016, 17, 0.034, 0.0035),
+          M.forgedSteel
+        );
+        finalPinion.position.z = 0.21;
+        secRotor.add(finalPinion);
+
+        // 3. Animated LuK Rocker-Pin Steel Variator Chain Belt (Chaîne à axes berceaux LuK 0AW 331 301 B)
+        const cvtChainTex = cad.createChainTexture();
+        cvtChainTex.repeat.set(16, 2);
+        simHooks.chainTextures.push(cvtChainTex);
+        const cvtChainMat = new THREE.MeshStandardMaterial({
+          color: 0xd4dbe6,
+          metalness: 0.92,
+          roughness: 0.22,
+          map: cvtChainTex
+        });
+        const cvtChainCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0.048, 0.040, -0.072),
+          new THREE.Vector3(0.0, 0.088, -0.072),
+          new THREE.Vector3(-0.048, 0.040, -0.072),
+          new THREE.Vector3(-0.052, -0.048, -0.072),
+          new THREE.Vector3(0.0, -0.100, -0.072),
+          new THREE.Vector3(0.052, -0.048, -0.072)
+        ], true);
+        const cvtChainMesh = new THREE.Mesh(
+          new THREE.TubeGeometry(cvtChainCurve, 56, 0.0135, 8, true),
+          cvtChainMat
+        );
+        cvtChainMesh.scale.set(1.0, 1.0, 1.35);
+        gearsetGrp.add(cvtChainMesh);
+
+        // 4. Animated Mechanical Parking Lock Pawl (Cliquet de verrouillage Parking 'P')
+        const parkPawlPivot = new THREE.Group();
+        parkPawlPivot.position.set(0.068, -0.012, -0.185);
+        const pawlArm = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.012, 0.016), M.goldAnodized);
+        pawlArm.position.set(-0.022, -0.010, 0);
+        pawlArm.rotation.z = 0.35;
+        const pawlTooth = new THREE.Mesh(new THREE.BoxGeometry(0.010, 0.016, 0.016), M.goldAnodized);
+        pawlTooth.position.set(-0.042, -0.020, 0);
+        parkPawlPivot.add(pawlArm, pawlTooth);
+        gearsetGrp.add(parkPawlPivot);
+
+        // 5. Front Differential Helical Ring Gear (Couronne de différentiel avant à Z = +0.23)
         const diffRingRotor = new THREE.Group();
         diffRingRotor.position.set(0.03, -0.05, 0.23);
         const diffCrown = new THREE.Mesh(
-          cad.createSprocketGeo(0.082, 0.038, 38, 0.024, 0.0045),
+          cad.createSprocketGeo(0.084, 0.038, 38, 0.026, 0.0045),
           M.forgedSteel
         );
         diffCrown.rotation.y = Math.PI / 2;
@@ -4940,23 +5313,195 @@
 
         gearsetGrp.add(priRotor, secRotor, diffRingRotor);
         simHooks.gearboxNodes = {
+          isMultitronicCVT: true,
           priRotor,
           secRotor,
           diffRingRotor,
-          synchroSleeves
+          priSlidingCone,
+          secSlidingCone,
+          cvtChainMesh,
+          parkPawlPivot,
+          synchroSleeves: []
         };
 
         addPart(root, gearsetGrp, {
           id: 'gearbox_internal_gearset',
-          name: 'Pignonnerie interne 6 Rapports, Baladeurs Synchro BorgWarner & Couronne Différentiel AV',
-          nameEn: 'Internal 6-speed helical gearset synchronizer sleeves and front differential crown gear',
-          oem: '0B1 311 105 G / 0B1 409 143',
+          name: 'Variateur Continu Multitronic 0AW : Poulies Coniques Mobiles, Chaîne LuK, Embrayage Humide & Cliquet P',
+          nameEn: 'Multitronic 0AW CVT conical variator sheaves LuK link chain wet clutch and parking pawl',
+          oem: '0AW 331 301 B / 0AW 141 030 C / 0AW 409 143',
           system: 'engine',
-          subAssembly: 'Transmission Longitudinale Traction',
-          material: 'Acier cémenté 20MnCr5 rectifié + bagues synchro laiton/molybdène',
-          torque: 'Écrou arbre secondaire : 180 Nm',
-          role: 'Démultiplie le couple du V6 TDI selon le rapport engagé (1re : 3,67 à 6e : 0,66 + Marche AR) et entraîne le différentiel avant avancé.',
+          subAssembly: 'Boîte Automatique Multitronic 0AW',
+          material: 'Acier cémenté 16MnCr5 rectifié + chaîne à 1 025 maillons et 75 axes berceaux LuK',
+          torque: 'Écrou arbre secondaire variateur : 200 Nm',
+          role: 'Fait varier en continu le rayon d\'enroulement de la chaîne acier LuK entre 2,40:1 (démarrage D1) et 0,38:1 (surmultipliée D8) par rapprochement axial hydraulique des flasques coniques, avec verrouillage mécanique du cliquet en position P.',
           explodeVec: new THREE.Vector3(0, -0.06, -0.42)
+        });
+
+        // Complete 65-Liter Saddle Diesel Fuel Tank + Electric Lift Pump G6 + Underbody Diesel Filter & Feed Lines!
+        const fuelTankGrp = new THREE.Group();
+        fuelTankGrp.position.set(0, 0.28, -1.02);
+        for (const sx of [-0.30, 0.30]) {
+          const lobe = new THREE.Mesh(
+            cad.createChamferCylinder(0.24, 0.25, 0.19, 0.035, 20),
+            M.blackComposite
+          );
+          lobe.scale.set(1.05, 1.0, 1.38);
+          lobe.position.set(sx, 0, 0);
+          fuelTankGrp.add(lobe);
+        }
+        const saddleBridge = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.11, 0.44), M.blackComposite);
+        saddleBridge.position.set(0, 0.04, 0);
+        fuelTankGrp.add(saddleBridge);
+        // Right-side filler neck rising to rear-right quarter fuel flap
+        const fillerNeck = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.48, 0.05, -0.08),
+          new THREE.Vector3(-0.68, 0.26, -0.26),
+          new THREE.Vector3(-0.80, 0.56, -0.46)
+        ]);
+        fuelTankGrp.add(new THREE.Mesh(new THREE.TubeGeometry(fillerNeck, 18, 0.024, 10, false), M.blackComposite));
+        // Top in-tank electric lift pump G6 flange & level sender G
+        const pumpFlange = new THREE.Mesh(cad.createChamferCylinder(0.068, 0.068, 0.024, 0.003, 20), M.alloyRim);
+        pumpFlange.position.set(-0.30, 0.102, 0.02);
+        fuelTankGrp.add(pumpFlange);
+
+        addPart(root, fuelTankGrp, {
+          id: 'fuel_tank_65l_saddle',
+          name: 'Réservoir à Carburant Gazole 65 L en selle, Pompe de gavage G6 & Goulotte',
+          nameEn: '65L saddle diesel fuel tank electric lift pump G6 and filler neck',
+          oem: '8T0 201 060 L / 8K0 919 050 L',
+          system: 'engine',
+          subAssembly: 'Alimentation Basse & Haute Pression Gazole',
+          material: 'PEHD multicouche fluoré anti-perméation + sangles acier galvanisé',
+          torque: 'Sangles réservoir M8 : 25 Nm / Bague pompe G6 : 110 Nm',
+          role: 'Stocke 65 litres de gazole EN 590 sous la banquette arrière pour abaisser le centre de gravité et alimente la pompe Bosch CP4 sous 5 bars via la pompe électrique G6.',
+          explodeVec: new THREE.Vector3(0, -0.42, -0.20)
+        });
+
+        // Underbody Inline Diesel Filter + Thermostatic Return Valve + Supply/Return Lines to Bosch CP4
+        const fuelLinesGrp = new THREE.Group();
+        const underFilter = new THREE.Mesh(
+          cad.createChamferCylinder(0.032, 0.032, 0.22, 0.005, 18),
+          M.alloyRim
+        );
+        underFilter.rotation.x = Math.PI / 2;
+        underFilter.position.set(-0.34, 0.205, 0.18);
+        fuelLinesGrp.add(underFilter);
+        fuelLinesGrp.add(flows.createConduitMesh({
+          points: [
+            [-0.30, 0.36, -1.00],
+            [-0.34, 0.205, -0.45],
+            [-0.34, 0.205, 0.28],
+            [-0.26, 0.38, 1.05],
+            [-0.08, ENG_Y + 0.22, ENG_Z + 0.02]
+          ],
+          radius: 0.0062,
+          baseColor: '#78350f',
+          pulseColor: '#fbbf24',
+          flowMode: 'fuel_hp',
+          speedFactor: 1.25
+        }));
+        addPart(root, fuelLinesGrp, {
+          id: 'underbody_fuel_filter_lines',
+          name: 'Filtre à Gazole sous plancher (5 µm) & Canalisations d\'alimentation Réservoir → Pompe CP4',
+          nameEn: 'Underbody inline diesel micron fuel filter and low pressure supply return lines',
+          oem: '8K0 127 400 A / 8T0 201 220',
+          system: 'engine',
+          subAssembly: 'Alimentation Basse & Haute Pression Gazole',
+          material: 'Cartouche aluminium 5 microns séparatrice d\'eau + conduites polyamide PA12',
+          torque: 'Colliers raccords rapides : 3 Nm',
+          role: 'Élimine toute trace d\'eau émulsionnée et les microparticules > 5 µm afin de protéger les pistons haute pression de la pompe Bosch CP4.',
+          explodeVec: new THREE.Vector3(-0.26, -0.28, 0)
+        });
+
+        // 6 Ceramic Bosch Duraterm Rapid Glow Plugs (6 Bougies de préchauffage céramique 1000°C)
+        const glowGrp = new THREE.Group();
+        for (const [bankSign, zOff] of [[1, 0], [-1, 0.018]]) {
+          for (const cz of [-0.115, 0.0, 0.115]) {
+            const gp = new THREE.Mesh(
+              cad.createChamferCylinder(0.0055, 0.004, 0.105, 0.001, 10),
+              M.machinedSteel
+            );
+            gp.position.set(bankSign * 0.165, ENG_Y + 0.255, ENG_Z + cz + zOff);
+            gp.rotation.z = -bankSign * 0.58;
+            glowGrp.add(gp);
+          }
+        }
+        addPart(root, glowGrp, {
+          id: 'diesel_glow_plugs_6x',
+          name: 'Jeu de 6 Bougies de préchauffage céramique Bosch Duraterm (1 000°C en 2 s)',
+          nameEn: '6 ceramic rapid diesel glow plugs V6 TDI CAMA',
+          oem: '059 963 319 M',
+          system: 'electrical',
+          subAssembly: 'Calculateurs & Capteurs Moteur',
+          material: 'Crayon nitrure de silicium Si3N4 + corps acier nickelé M10×1',
+          torque: 'Bougie M10×1 dans culasse alu : 12 Nm (strict)',
+          role: 'Assurent le démarrage à froid instantané jusqu\'à -30°C et stabilisent le post-chauffage lors des phases de régénération du FAP.',
+          explodeVec: new THREE.Vector3(0, 0.56, 0.08)
+        });
+
+        // Hydraulic Servotronic Power Steering Vane Pump & Fluid Reservoir (Pompe DA + Bocal CHF 11S)
+        const psPumpGrp = new THREE.Group();
+        const psPumpBody = new THREE.Mesh(
+          cad.createChamferCylinder(0.046, 0.046, 0.095, 0.005, 20),
+          M.castAluminum
+        );
+        psPumpBody.rotation.x = Math.PI / 2;
+        psPumpBody.position.set(0.20, ENG_Y + 0.06, ENG_Z + 0.165);
+        psPumpGrp.add(psPumpBody);
+        const psPulley = new THREE.Mesh(
+          cad.createChamferCylinder(0.052, 0.052, 0.020, 0.002, 22),
+          M.blackOxideBolt
+        );
+        psPulley.rotation.x = Math.PI / 2;
+        psPulley.position.set(0.20, ENG_Y + 0.06, ENG_Z + 0.222);
+        psPumpGrp.add(psPulley);
+        simHooks.frontPulleys.push({ mesh: psPulley, mult: 1.35 });
+        const psRes = new THREE.Mesh(cad.createChamferCylinder(0.044, 0.042, 0.125, 0.006, 18), M.blackComposite);
+        psRes.position.set(0.46, 0.68, 1.84);
+        psPumpGrp.add(psRes);
+
+        addPart(root, psPumpGrp, {
+          id: 'servotronic_ps_pump_reservoir',
+          name: 'Pompe Hydraulique à Palettes de Direction Servotronic (125 bars) & Bocal Pentosin CHF 11S',
+          nameEn: 'Hydraulic power steering vane pump pulley and fluid reservoir',
+          oem: '8K0 145 153 F / 8K0 422 887',
+          system: 'brakes_suspension',
+          subAssembly: 'Direction & Transmission aux roues',
+          material: 'Corps aluminium haute pression + rotor à 10 palettes acier',
+          torque: 'Vis fixation support M8 : 23 Nm',
+          role: 'Génère jusqu\'à 125 bars de pression hydraulique d\'huile verte synthétique CHF 11S pour alimenter la valve Servotronic de la crémaillère.',
+          explodeVec: new THREE.Vector3(0.38, 0.22, 0.24)
+        });
+
+        // Removable Audi V6 TDI Acoustic Engine Beauty Cover (Cache moteur acoustique V6 TDI à 4 anneaux)
+        const engCoverGrp = new THREE.Group();
+        engCoverGrp.position.set(0, ENG_Y + 0.335, ENG_Z);
+        const coverMain = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.036, 0.46), M.blackComposite);
+        engCoverGrp.add(coverMain);
+        for (const sx of [-0.14, 0.14]) {
+          const silverRib = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.042, 0.40), M.alloyRim);
+          silverRib.position.set(sx, 0.004, 0);
+          engCoverGrp.add(silverRib);
+        }
+        for (let r = 0; r < 4; r++) {
+          const cRing = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.0032, 8, 20), M.audiChrome);
+          cRing.rotation.x = -Math.PI / 2;
+          cRing.position.set((r - 1.5) * 0.026, 0.022, 0.12);
+          engCoverGrp.add(cRing);
+        }
+        addPart(root, engCoverGrp, {
+          id: 'v6_tdi_acoustic_cover',
+          name: 'Cache Moteur Acoustique Audi V6 2.7 TDI (Mousse polyuréthane & 4 Anneaux Chromés)',
+          nameEn: 'Audi V6 TDI acoustic engine beauty cover shield with chrome rings',
+          oem: '059 103 925 BR',
+          system: 'engine',
+          subAssembly: 'Haut Moteur — Culasses 24V DOHC',
+          material: 'Polyamide PA6-GF30 + mousse absorbante acoustique haute densité + joncs alu',
+          torque: '4 rotules caoutchouc encliquetables (dépose sans outil)',
+          role: 'Atténue le claquement haute pression des 6 injecteurs piézoélectriques de -4 dB(A) et protège thermiquement le capot (passe en fantôme en mode Coupe/Chimie).',
+          explodeVec: new THREE.Vector3(0, 0.72, 0.10),
+          extractAxis: new THREE.Vector3(0, 1, 0),
+          extractDist: 0.38
         });
 
         // Left & Right Front Drive Half-Shafts (Cardans avant Gauche & Droit)
@@ -6285,32 +6830,101 @@
         intMirror.position.set(0, 1.25, 0.36);
         cabinGrp.add(intMirror);
 
-        // Center Tunnel Console + Brushed Aluminum Gear Gate + Animated 6-Speed Gear Shifter + MMI Knob
-        const centerConsole = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.23, 1.08), M.interiorTrim);
-        centerConsole.position.set(0, 0.34, 0.28);
+        // Center Tunnel Console + Illuminated Automatic Multitronic P-R-N-D-S / Tiptronic (+/-) Gate + Ergonomic T-Bar Shifter + MMI & EPB Controls
+        const centerConsole = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.24, 1.38), M.interiorTrim);
+        centerConsole.position.set(0, 0.34, 0.14);
         cabinGrp.add(centerConsole);
 
-        const gearGate = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.012, 0.16), M.alloyRim);
-        gearGate.position.set(0, 0.46, 0.46);
+        // Illuminated Audi B8 Automatic Shift Gate Canvas Texture (P - R - N - D - S  |  + / -)
+        const makeAutoGateMat = () => {
+          const cv = document.createElement('canvas');
+          cv.width = 128;
+          cv.height = 192;
+          const cx = cv.getContext('2d');
+          cx.fillStyle = '#181e29';
+          cx.fillRect(0, 0, 128, 192);
+          cx.strokeStyle = '#94a3b8';
+          cx.lineWidth = 4;
+          cx.strokeRect(6, 6, 116, 180);
+          // Left automatic track + right Tiptronic +/- slot
+          cx.fillStyle = '#070a0f';
+          cx.fillRect(36, 22, 18, 148);
+          cx.fillRect(74, 72, 16, 64);
+          cx.fillRect(54, 98, 20, 12);
+          cx.font = 'bold 17px monospace';
+          ['P', 'R', 'N', 'D', 'S'].forEach((lbl, idx) => {
+            cx.fillStyle = lbl === 'S' ? '#ef4444' : '#38bdf8';
+            cx.fillText(lbl, 14, 38 + idx * 33);
+          });
+          cx.fillStyle = '#fbbf24';
+          cx.fillText('+', 96, 86);
+          cx.fillText('-', 96, 132);
+          const tex = new THREE.CanvasTexture(cv);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          return new THREE.MeshStandardMaterial({
+            map: tex,
+            emissiveMap: tex,
+            emissive: 0xffffff,
+            emissiveIntensity: 0.65,
+            metalness: 0.45,
+            roughness: 0.28
+          });
+        };
+
+        const gearGate = new THREE.Mesh(new THREE.BoxGeometry(0.135, 0.014, 0.185), makeAutoGateMat());
+        gearGate.position.set(0, 0.464, 0.46);
         cabinGrp.add(gearGate);
 
+        // Audi Multitronic Leather/Aluminum T-Handle Automatic Selector
         const gearLeverPivot = new THREE.Group();
         gearLeverPivot.position.set(0, 0.45, 0.46);
-        const shiftStick = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.011, 0.13, 14), M.audiChrome);
-        shiftStick.position.y = 0.065;
+        const shiftStick = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.011, 0.115, 16), M.audiChrome);
+        shiftStick.position.y = 0.058;
         gearLeverPivot.add(shiftStick);
-        const shiftKnob = new THREE.Mesh(new THREE.SphereGeometry(0.026, 18, 14), M.blackComposite);
-        shiftKnob.scale.set(0.95, 1.15, 1.1);
-        shiftKnob.position.y = 0.135;
-        gearLeverPivot.add(shiftKnob);
+        const leatherBoot = new THREE.Mesh(cad.createChamferCylinder(0.014, 0.032, 0.048, 0.004, 16), M.blackComposite);
+        leatherBoot.position.y = 0.032;
+        gearLeverPivot.add(leatherBoot);
+        // Sculpted wide automatic T-bar leather grip with silver S-Line top inlay & thumb release button
+        const autoGrip = new THREE.Mesh(cad.createChamferCylinder(0.022, 0.020, 0.082, 0.007, 18), M.blackComposite);
+        autoGrip.rotation.z = Math.PI / 2;
+        autoGrip.scale.set(1.0, 1.0, 1.35);
+        autoGrip.position.y = 0.122;
+        gearLeverPivot.add(autoGrip);
+        const gripTrim = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.008, 0.028), M.alloyRim);
+        gripTrim.position.set(0, 0.141, 0);
+        gearLeverPivot.add(gripTrim);
         cabinGrp.add(gearLeverPivot);
         simHooks.cabinGearShifter = gearLeverPivot;
 
+        // MMI 3G+ Rotary Controller + Electromechanical Parking Brake (EPB) Lever + Engine Start/Stop Button
         const mmiKnob = new THREE.Mesh(cad.createChamferCylinder(0.020, 0.022, 0.018, 0.003, 20), M.audiChrome);
-        mmiKnob.position.set(0, 0.465, 0.31);
+        mmiKnob.position.set(0, 0.468, 0.29);
         cabinGrp.add(mmiKnob);
+        const startStopBtn = new THREE.Mesh(cad.createChamferCylinder(0.013, 0.014, 0.008, 0.002, 18), M.alloyRim);
+        startStopBtn.position.set(0.072, 0.466, 0.34);
+        cabinGrp.add(startStopBtn);
+        const epbSwitch = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.014, 0.038), M.alloyRim);
+        epbSwitch.position.set(-0.068, 0.467, 0.29);
+        cabinGrp.add(epbSwitch);
 
-        // 2 Bolstered S-Line Leather/Alcantara Sport Bucket Seats (with lateral bolsters & thigh support)
+        // Carpeted Cabin Floor Tub + Left & Right Coupé Inner Door Cards with Bang & Olufsen Aluminum Speaker Rings
+        const cabinCarpet = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.022, 1.72), M.blackComposite);
+        cabinCarpet.position.set(0, 0.205, -0.06);
+        cabinGrp.add(cabinCarpet);
+        for (const sx of [-1, 1]) {
+          const doorCard = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.56, 1.22), M.interiorTrim);
+          doorCard.position.set(sx * 0.77, 0.54, 0.18);
+          cabinGrp.add(doorCard);
+          const armRest = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.045, 0.62), M.blackComposite);
+          armRest.position.set(sx * 0.735, 0.58, 0.15);
+          cabinGrp.add(armRest);
+          const boRing = new THREE.Mesh(new THREE.TorusGeometry(0.078, 0.0045, 10, 24), M.alloyRim);
+          boRing.rotation.y = Math.PI / 2;
+          boRing.position.set(sx * 0.742, 0.39, 0.56);
+          cabinGrp.add(boRing);
+        }
+
+        // 2 Front Bolstered S-Line Sport Bucket Seats + 2 Rear 2+2 Coupé Individual Bucket Seats!
         for (const sx of [-0.36, 0.36]) {
           const seatGrp = new THREE.Group();
           seatGrp.position.set(sx, 0.32, -0.05);
@@ -6319,13 +6933,11 @@
           cushion.scale.set(0.95, 1.0, 1.18);
           seatGrp.add(cushion);
 
-          // Extendable S-Line front thigh support bolster
           const thighBolster = new THREE.Mesh(cad.createChamferCylinder(0.045, 0.045, 0.38, 0.01, 14), M.interiorTrim);
           thighBolster.rotation.z = Math.PI / 2;
           thighBolster.position.set(0, 0.02, 0.24);
           seatGrp.add(thighBolster);
 
-          // Side cushion & backrest bolsters
           for (const bx of [-0.195, 0.195]) {
             const cBolster = new THREE.Mesh(cad.createChamferCylinder(0.042, 0.042, 0.42, 0.01, 12), M.blackComposite);
             cBolster.rotation.x = Math.PI / 2;
@@ -6349,9 +6961,25 @@
           seatGrp.add(headrest);
 
           cabinGrp.add(seatGrp);
+
+          // Rear 2+2 Sculpted Coupé Individual Seat (Banquette arrière 2 places sculptées A5 Coupé)
+          const rearSeat = new THREE.Group();
+          rearSeat.position.set(sx * 0.92, 0.33, -0.84);
+          const rCush = new THREE.Mesh(cad.createChamferCylinder(0.20, 0.21, 0.08, 0.02, 14), M.interiorTrim);
+          rCush.scale.set(0.95, 1.0, 1.08);
+          rearSeat.add(rCush);
+          const rBack = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.48, 0.08), M.interiorTrim);
+          rBack.position.set(0, 0.26, -0.19);
+          rBack.rotation.x = -0.28;
+          rearSeat.add(rBack);
+          const rHead = new THREE.Mesh(cad.createChamferCylinder(0.085, 0.09, 0.12, 0.015, 12), M.interiorTrim);
+          rHead.scale.set(1.0, 1.0, 0.55);
+          rHead.position.set(0, 0.53, -0.28);
+          rearSeat.add(rHead);
+          cabinGrp.add(rearSeat);
         }
 
-        // Functional 3-Spoke Audi S-Line Sport Steering Wheel (with Chrome Hub Ring)
+        // Functional 3-Spoke Audi S-Line Sport Steering Wheel (with Tiptronic Shift Paddles & 4 Mini Chrome Rings!)
         const steerWheelMount = new THREE.Group();
         steerWheelMount.position.set(0.38, 0.87, 0.44);
         steerWheelMount.rotation.x = -0.38;
@@ -6373,24 +7001,36 @@
           spoke.rotation.z = sa;
           steerWheelRotor.add(spoke);
         }
+        // Steering-Wheel Mounted Aluminum Tiptronic Paddles (- left, + right)
+        for (const px of [-0.115, 0.115]) {
+          const paddle = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.058, 0.008), M.alloyRim);
+          paddle.position.set(px, 0.02, 0.022);
+          steerWheelRotor.add(paddle);
+        }
         cabinGrp.add(steerWheelMount);
         simHooks.cabinSteeringWheel = steerWheelRotor;
 
-        // Stainless S-Line Pedals (Clutch/Footrest, Depressible Brake Pedal, Accelerator)
+        // Authentic Automatic 2-Pedal S-Line Stainless Pedalbox (Left Dead-Pedal Footrest + Wide Automatic Brake Pedal + Accelerator)
         const pedalsPivot = new THREE.Group();
         pedalsPivot.position.set(0.38, 0.44, 0.78);
-        const accelPedal = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.13, 0.012), M.alloyRim);
-        accelPedal.position.set(-0.085, -0.09, -0.05);
+        const deadPedal = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.18, 0.012), M.alloyRim);
+        deadPedal.position.set(0.125, -0.09, -0.04);
+        deadPedal.rotation.x = -0.48;
+        pedalsPivot.add(deadPedal);
+
+        const accelPedal = new THREE.Mesh(new THREE.BoxGeometry(0.046, 0.14, 0.012), M.alloyRim);
+        accelPedal.position.set(-0.092, -0.09, -0.05);
         accelPedal.rotation.x = -0.45;
         pedalsPivot.add(accelPedal);
 
         const brakePedalPivot = new THREE.Group();
-        const brakeArm = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.14, 0.015), M.forgedSteel);
-        brakeArm.position.set(0, -0.06, -0.03);
+        const brakeArm = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.14, 0.016), M.forgedSteel);
+        brakeArm.position.set(0.01, -0.06, -0.03);
         brakeArm.rotation.x = -0.35;
         brakePedalPivot.add(brakeArm);
-        const brakePad = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.05, 0.014), M.alloyRim);
-        brakePad.position.set(0, -0.12, -0.06);
+        // Wide automatic transmission brake pedal pad!
+        const brakePad = new THREE.Mesh(new THREE.BoxGeometry(0.108, 0.054, 0.015), M.alloyRim);
+        brakePad.position.set(0.01, -0.12, -0.06);
         brakePad.rotation.x = -0.5;
         brakePedalPivot.add(brakePad);
         pedalsPivot.add(brakePedalPivot);
@@ -6399,15 +7039,54 @@
 
         addPart(root, cabinGrp, {
           id: 'cabin_interior_controls',
-          name: 'Habitacle S-Line Détaillé (Combiné FIS, Écran MMI 3G+, Sièges Baquets, Levier 6V, Volant & Pédalier)',
-          nameEn: 'Detailed Audi B8 S-Line cabin interior MMI screen gauges sport seats gear shifter',
-          oem: '8T1 857 001 / 8T0 920 930 / 8K0 419 091 B',
+          name: 'Habitacle Coupé 2+2 S-Line Complet (Grille Auto Multitronic P-R-N-D-S, Palettes Tiptronic, Combiné FIS, MMI 3G+, 4 Sièges Baquets & Contre-portes B&O)',
+          nameEn: 'Complete Audi A5 B8 2+2 coupe cabin Multitronic automatic shifter paddles MMI sport seats door cards',
+          oem: '8T1 857 001 / 8K1 713 105 / 8T0 920 930',
           system: 'body_chassis',
           subAssembly: 'Habitacle & Commandes',
-          material: 'Cuir Valcona / Alcantara, inserts aluminium brossé mat & afficheurs TFT',
+          material: 'Cuir Valcona / Alcantara, aluminium brossé mat, sono Bang & Olufsen & afficheurs TFT',
           torque: 'Vis centrale volant M12 Spline : 50 Nm',
-          role: 'Poste de conduite orienté conducteur avec combiné rétroéclairé, écran MMI 3G+, levier de vitesses animé, volant couplé à la direction et pédalier inox.',
+          role: 'Habitacle complet 4 places Coupé avec sélecteur automatique Multitronic/Tiptronic rétroéclairé P-R-N-D-S (+/-), palettes au volant, pédalier automatique 2 pédales + repose-pied inox.',
           explodeVec: new THREE.Vector3(0, 0.34, 0)
+        });
+
+        // 4 Inner Acoustic Wheelhouse Liners (Pare-boue intérieurs AV/AR) + Aerodynamic Engine/Underbody Shield
+        const linersGrp = new THREE.Group();
+        for (const sx of [-1, 1]) {
+          for (const az of [FRONT_AXLE_Z, REAR_AXLE_Z]) {
+            const archHood = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.362, 0.362, 0.29, 28, 1, true, -Math.PI * 0.05, Math.PI * 1.10),
+              M.rubberHose
+            );
+            archHood.rotation.z = Math.PI / 2;
+            archHood.position.set(sx * 0.745, WHEEL_Y, az);
+            linersGrp.add(archHood);
+
+            const innerSplashWall = new THREE.Mesh(
+              new THREE.CircleGeometry(0.360, 28, -Math.PI * 0.05, Math.PI * 1.10),
+              M.blackComposite
+            );
+            innerSplashWall.rotation.y = sx * (Math.PI / 2);
+            innerSplashWall.position.set(sx * 0.605, WHEEL_Y, az);
+            linersGrp.add(innerSplashWall);
+          }
+        }
+        const aeroUndertray = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.014, 1.32), M.blackComposite);
+        aeroUndertray.position.set(0, 0.168, 1.52);
+        linersGrp.add(aeroUndertray);
+
+        addPart(root, linersGrp, {
+          id: 'wheelhouse_liners_underbody',
+          name: '4 Passages de roue acoustiques (Pare-boue AV/AR) & Carénage aérodynamique sous moteur',
+          nameEn: '4 inner wheelhouse splash liners and aerodynamic engine underbody shield',
+          oem: '8T0 821 171 M / 8T0 821 172 M / 8K0 863 821 AF',
+          system: 'body_chassis',
+          subAssembly: 'Soubassement & Aérodynamique',
+          material: 'Feutre aiguilleté polypropylène absorbant + polyéthylène thermoformé',
+          torque: 'Vis rapides quart-de-tour Torx T25 : 2.5 Nm',
+          role: 'Ferme hermétiquement les passages de roue et abaisse le Cx du Coupé A5 à 0,29 tout en protégeant la courroie et le carter des projections.',
+          isExteriorShell: true,
+          explodeVec: new THREE.Vector3(0, -0.46, 0.08)
         });
 
         /* ---- High-Definition Bicubic Catmull-Rom Surface Subdivider for Automotive Class-A Panels ---- */
@@ -6897,8 +7576,10 @@
           maxRpm: 4500,
           defaultPaint: '#1b3654',
           brandLogo: 'audi',
-          ecuHeader: 'VCDS / VAG-COM • ADRESSE 01 : MOTEUR BOSCH EDC17CP14 (2.7 V6 TDI CAMA)',
+          blenderGlbUrl: './models/audi_a5_8t_blender.glb',
+          ecuHeader: 'VCDS / VAG-COM • ADRESSE 01 & 02 : EDC17CP14 (2.7 V6 TDI) + MULTITRONIC J217 (0AW)',
           cutawayGhostIds: [
+            'v6_tdi_acoustic_cover',
             'v6_cgi_block',
             'v6_cyl_head_right',
             'v6_cyl_head_left',
@@ -6906,8 +7587,75 @@
             'v6_valvecover_left',
             'longitudinal_gearbox'
           ],
-          gearRatios: { R: -3.40, N: 0, '1': 3.67, '2': 2.05, '3': 1.37, '4': 1.03, '5': 0.80, '6': 0.66 },
-          finalDrive: 3.89,
+          transmissionType: 'cvt_multitronic_0aw',
+          transmissionLabel: 'AUTO 0AW',
+          stepRatios: [2.400, 1.810, 1.405, 1.115, 0.895, 0.720, 0.545, 0.382],
+          reverseRatio: -2.95,
+          finalDrive: 4.10,
+          upshiftSpeedsD: [18, 34, 52, 74, 98, 126, 156],
+          upshiftSpeedsS: [28, 48, 72, 98, 128, 158, 188],
+          chemicalReactions: [
+            {
+              id: 'comb_diesel',
+              title: '1. Auto-Inflammation Diesel Piézo (1 800 bar)',
+              formula: '4 C₁₂H₂₃ + 71 O₂ → 48 CO₂ + 46 H₂O + ΔH (43,1 MJ/kg)',
+              shortEq: '4 C₁₂H₂₃ + 71 O₂ → 48 CO₂ + 46 H₂O',
+              pos: [0.12, ENG_Y + 0.20, ENG_Z + 0.02],
+              color: '#ff7b00',
+              targetPartId: 'piezo_injectors_left',
+              kind: 'combustion'
+            },
+            {
+              id: 'nox_egr',
+              title: '2. Cinétique Zeldovich NOx & Inertage EGR',
+              formula: 'N₂ + O₂ ⇄ 2 NO (T > 1800 K)  |  EGR (CO₂/H₂O) ⇒ -65% NOx',
+              shortEq: 'N₂ + O₂ ⇄ 2 NO • EGR refroidi',
+              pos: [0.10, ENG_Y + 0.30, ENG_Z - 0.03],
+              color: '#a855f7',
+              targetPartId: 'egr_valve_cooler',
+              kind: 'egr'
+            },
+            {
+              id: 'doc_cat',
+              title: '3. Catalyseur d\'Oxydation Diesel DOC (Pt / Pd)',
+              formula: '2 CO + O₂ → 2 CO₂   &   CₙH₂ₙ + 1.5n O₂ → n CO₂ + n H₂O',
+              shortEq: '2 CO + O₂ → 2 CO₂ (Pt/Pd)',
+              pos: [-0.14, 0.52, 1.18],
+              color: '#38bdf8',
+              targetPartId: 'dpf_fap_catalyst',
+              kind: 'catalyst'
+            },
+            {
+              id: 'dpf_sic',
+              title: '4. Filtre à Particules FAP SiC (Piégeage & Régén. 620°C)',
+              formula: 'Passif : C(suie) + 2 NO₂ → CO₂ + 2 NO  |  Actif : C + O₂ → CO₂',
+              shortEq: 'C(suie) + O₂ → CO₂ (620°C)',
+              pos: [-0.16, 0.40, 0.98],
+              color: '#f43f5e',
+              targetPartId: 'dpf_fap_catalyst',
+              kind: 'dpf'
+            },
+            {
+              id: 'ac_r134a',
+              title: '5. Changement de Phase Frigorifique R134a (CH₂FCF₃)',
+              formula: 'Condens. : R134a(g) → R134a(l) + Q  |  Évap. : R134a(l) + Q → R134a(g)',
+              shortEq: 'CH₂FCF₃ (liq ⇄ gaz) ΔH_vap',
+              pos: [0.0, 0.65, 0.96],
+              color: '#22d3ee',
+              targetPartId: 'ac_evaporator_expansion',
+              kind: 'ac'
+            },
+            {
+              id: 'agm_redox',
+              title: '6. Électrochimie Redox Batterie AGM 12V (Coffre AR)',
+              formula: 'PbO₂ + Pb + 2 H₂SO₄ ⇄ 2 PbSO₄ + 2 H₂O  (6 × 2,04 V)',
+              shortEq: 'PbO₂ + Pb + 2 H₂SO₄ ⇄ 2 PbSO₄ + 2 H₂O',
+              pos: [0.0, 0.42, -1.92],
+              color: '#facc15',
+              targetPartId: 'battery_agm_trunk',
+              kind: 'battery'
+            }
+          ],
           vcdsFaults: [
             {
               code: 'P2015 / 008213',
@@ -6932,6 +7680,12 @@
               title: 'Filtre à particules (FAP / G450) : accumulation de suies excessive — Régénération bloquée',
               targetPartId: 'dpf_fap_catalyst',
               effect: 'clogged_dpf'
+            },
+            {
+              code: 'P1741 / 005953',
+              title: 'Adaptation pression embrayage Multitronic 0AW (J217 / N215) — Limite atteinte',
+              targetPartId: 'multitronic_mechatronic_j217',
+              effect: 'limp_rpm'
             }
           ]
         };
@@ -7974,10 +8728,58 @@
           maxRpm: 6500,
           defaultPaint: '#b91c1c', // Iconic Golf GTI Tornado Red!
           brandLogo: 'vw',
-          ecuHeader: 'VCDS / VAG-COM • ADRESSE 01 : MOTEUR BOSCH MED17.5 (2.0 TSI EA888 CCZB)',
+          blenderGlbUrl: './models/vw_golf6_gti_blender.glb',
+          ecuHeader: 'VCDS / VAG-COM • ADRESSE 01 & 02 : MED17.5 (2.0 TSI EA888) + DSG6 DQ250 (J743)',
           cutawayGhostIds: ['ea888_l4_block', 'ea888_16v_head', 'gti_red_ignition_coils', 'dsg6_dq250_gearbox'],
-          gearRatios: { R: -3.99, N: 0, '1': 3.46, '2': 2.05, '3': 1.30, '4': 0.90, '5': 0.91, '6': 0.76 },
+          transmissionType: 'dsg6_dq250',
+          transmissionLabel: 'DSG6 AUTO',
+          stepRatios: [3.460, 2.050, 1.300, 0.902, 0.740, 0.614],
+          reverseRatio: -3.99,
           finalDrive: 4.12,
+          upshiftSpeedsD: [20, 40, 64, 92, 124],
+          upshiftSpeedsS: [32, 60, 92, 128, 166],
+          chemicalReactions: [
+            {
+              id: 'comb_tsi',
+              title: '1. Allumage Commandé Essence TSI (λ = 1,00 • 150 bar)',
+              formula: '2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O + ΔH (44,4 MJ/kg)',
+              shortEq: '2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O',
+              pos: [-0.08, ENG_Y + 0.20, ENG_Z],
+              color: '#ff6b00',
+              targetPartId: 'gti_red_ignition_coils',
+              kind: 'combustion'
+            },
+            {
+              id: 'twc_cat',
+              title: '2. Catalyseur 3 Voies TWC Euro 5 (Pt / Pd / Rh)',
+              formula: '2 CO + 2 NO → 2 CO₂ + N₂  |  2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O',
+              shortEq: '2 CO + 2 NO → 2 CO₂ + N₂ (Rh/Pt)',
+              pos: [0.0, 0.24, 0.75],
+              color: '#38bdf8',
+              targetPartId: 'gti_dual_split_exhaust',
+              kind: 'catalyst'
+            },
+            {
+              id: 'ac_gti',
+              title: '3. Cycle Frigorifique Climatronic R134a',
+              formula: 'CH₂FCF₃ (liquide BP 2,2 bar) + Q_hab ⇄ CH₂FCF₃ (gaz HP 16 bar)',
+              shortEq: 'CH₂FCF₃ (liq ⇄ gaz) Climatronic',
+              pos: [-0.14, 0.56, 1.50],
+              color: '#22d3ee',
+              targetPartId: 'gti_climatronic_r134a',
+              kind: 'ac'
+            },
+            {
+              id: 'bat_gti',
+              title: '4. Redox Batterie Plomb-Acide 12V 70Ah (Avant G)',
+              formula: 'PbO₂ + Pb + 2 H₂SO₄ ⇄ 2 PbSO₄ + 2 H₂O  (14,2 V charge)',
+              shortEq: 'PbO₂ + Pb + 2 H₂SO₄ ⇄ 2 PbSO₄ + 2 H₂O',
+              pos: [0.42, 0.64, 1.48],
+              color: '#facc15',
+              targetPartId: 'gti_battery_med17_ecu',
+              kind: 'battery'
+            }
+          ],
           vcdsFaults: [
             {
               code: 'P0016 / 000022',
@@ -8339,31 +9141,49 @@
         throw new Error('Format non supporté. Utilisez .GLB, .GLTF ou .JSON.');
       }
 
-      loadGLTFScene(gltfScene, filename) {
+      loadGLTFScene(gltfScene, filename, options = {}) {
         this.engine.resetSceneForNewVehicle();
-        const { vehicleRoot, registry } = this.engine;
+        const { vehicleRoot, registry, cad } = this.engine;
 
-        // Normalize bounding box to realistic ~4.5m car scale & place tires on Y=0 floor
-        const rawBox = new THREE.Box3().setFromObject(gltfScene);
-        const size = new THREE.Vector3();
-        rawBox.getSize(size);
-        const maxDim = Math.max(size.x, size.y, size.z, 0.001);
-        const normScale = 4.5 / maxDim;
-        gltfScene.scale.multiplyScalar(normScale);
-        gltfScene.updateMatrixWorld(true);
+        if (!options.preserveMetricCoords) {
+          // Normalize arbitrary external CAD bounding box to realistic ~4.5m car scale & place tires on Y=0 floor
+          const rawBox = new THREE.Box3().setFromObject(gltfScene);
+          const size = new THREE.Vector3();
+          rawBox.getSize(size);
+          const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+          const normScale = 4.5 / maxDim;
+          gltfScene.scale.multiplyScalar(normScale);
+          gltfScene.updateMatrixWorld(true);
 
-        const scaledBox = new THREE.Box3().setFromObject(gltfScene);
-        const center = new THREE.Vector3();
-        scaledBox.getCenter(center);
-        gltfScene.position.x -= center.x;
-        gltfScene.position.z -= center.z;
-        gltfScene.position.y -= scaledBox.min.y;
-        gltfScene.updateMatrixWorld(true);
+          const scaledBox = new THREE.Box3().setFromObject(gltfScene);
+          const center = new THREE.Vector3();
+          scaledBox.getCenter(center);
+          gltfScene.position.x -= center.x;
+          gltfScene.position.z -= center.z;
+          gltfScene.position.y -= scaledBox.min.y;
+          gltfScene.updateMatrixWorld(true);
+        } else {
+          gltfScene.updateMatrixWorld(true);
+        }
 
-        const modelCenter = new THREE.Vector3(0, (scaledBox.max.y - scaledBox.min.y) * 0.45, 0);
+        const finalBox = new THREE.Box3().setFromObject(gltfScene);
+        const modelCenter = new THREE.Vector3(0, (finalBox.max.y - finalBox.min.y) * 0.45, 0);
         const meshes = [];
         gltfScene.traverse((node) => {
-          if (node.isMesh) meshes.push(node);
+          if (node.isMesh) {
+            // Bind BODY_PAINT / GLASS / CHROME Blender materials to live studio PBR materials!
+            const adaptMat = (m) => {
+              if (!m) return m;
+              const nm = (m.name || '').toUpperCase();
+              if (nm.startsWith('BODY_PAINT')) return cad.materials.audiBodyPaint;
+              if (nm.startsWith('GLASS')) return cad.materials.tintedGlass;
+              if (nm.startsWith('CHROME')) return cad.materials.audiChrome;
+              m.envMapIntensity = 1.15;
+              return m;
+            };
+            node.material = Array.isArray(node.material) ? node.material.map(adaptMat) : adaptMat(node.material);
+            meshes.push(node);
+          }
         });
 
         vehicleRoot.add(gltfScene);
@@ -8371,19 +9191,20 @@
         meshes.forEach((mesh, idx) => {
           mesh.castShadow = true;
           mesh.receiveShadow = true;
-          const cleanName = (mesh.name || mesh.parent?.name || `Composant_CAO_${idx + 1}`).replace(/_/g, ' ');
-          const { system, isFastener } = this.inferSystemFromName(cleanName);
+          const rawNodeName = mesh.name || mesh.parent?.name || `Composant_CAO_${idx + 1}`;
+          const { system, isFastener } = this.inferSystemFromName(rawNodeName);
+          const cleanName = rawNodeName
+            .replace(/^(engine|timing|turbo|exhaust|elec|phare|feu|ac|coolant|oil|susp|brake|wheel|bolt|body)_/i, '')
+            .replace(/_/g, ' ');
 
           const mBox = new THREE.Box3().setFromObject(mesh);
           const mCenter = new THREE.Vector3();
           mBox.getCenter(mCenter);
 
-          // Compute natural radial/vertical/axial explosion vector relative to vehicle centroid
           const radial = mCenter.clone().sub(modelCenter);
           if (radial.lengthSq() < 0.001) radial.set(0, 0.4, 0);
           const explodeVec = radial.clone().normalize().multiplyScalar(isFastener ? 0.95 : 0.65);
 
-          // Convert world explodeVec to mesh.parent local space so nested GLTF transforms explode accurately
           if (mesh.parent) {
             const invRot = new THREE.Quaternion();
             mesh.parent.getWorldQuaternion(invRot);
@@ -8400,12 +9221,12 @@
             id: `ext_part_${idx + 1}`,
             name: cleanName,
             nameEn: cleanName,
-            oem: `EXT-${String(idx + 1).padStart(4, '0')}`,
+            oem: options.oemPrefix ? `${options.oemPrefix}-${String(idx + 1).padStart(3, '0')}` : `EXT-${String(idx + 1).padStart(4, '0')}`,
             system,
-            subAssembly: isFastener ? 'Visserie CAO Importée' : 'Sous-ensemble CAO GLTF',
-            material: mesh.material?.name || 'Matériau PBR GLTF',
-            torque: isFastener ? '25 Nm (standard)' : null,
-            role: `Organe 3D issu du modèle CAO externe "${filename}" — entièrement démontable, filtrable et éclaté automatiquement.`,
+            subAssembly: isFastener ? 'Visserie Titane / Acier CAO' : 'Architecture 3D Blender 4.0',
+            material: Array.isArray(mesh.material) ? 'Multi-matériaux PBR Blender' : (mesh.material?.name || 'Matériau PBR GLTF'),
+            torque: isFastener ? '120 Nm (étoile 5×112)' : null,
+            role: `Organe 3D haute précision modélisé dans Blender ("${filename}") — démontable, filtrable et éclaté automatiquement.`,
             isFastener,
             isExteriorShell: isShell,
             explodeVec,
@@ -8416,10 +9237,31 @@
           });
         });
 
+        if (options.defaultPaint) {
+          this.engine.setBodyPaintColor(options.defaultPaint);
+        }
+
         this.engine.finishVehicleLoad({
-          title: `MODÈLE CAO IMPORTÉ — ${filename.toUpperCase()}`,
-          subtitle: `${meshes.length} COMPOSANTS 3D DÉTECTÉS • HIÉRARCHIE GLTF AUTO-INDEXÉE`,
-          isCustomVehicle: true
+          title: options.title || `MODÈLE CAO IMPORTÉ — ${filename.toUpperCase()}`,
+          subtitle: options.subtitle || `${meshes.length} COMPOSANTS 3D DÉTECTÉS • HIÉRARCHIE GLTF AUTO-INDEXÉE`,
+          isCustomVehicle: options.isCustomVehicle !== undefined ? options.isCustomVehicle : true
+        });
+      }
+
+      loadMetricBlenderVehicle(url, options = {}) {
+        return new Promise((resolve, reject) => {
+          this.gltfLoader.load(
+            url,
+            (gltf) => {
+              this.loadGLTFScene(gltf.scene, url.split('/').pop(), {
+                preserveMetricCoords: true,
+                ...options
+              });
+              resolve();
+            },
+            undefined,
+            (err) => reject(err)
+          );
         });
       }
 
@@ -8484,6 +9326,448 @@
     }
 
     /* ============================================================================
+     * 7B. REAL-TIME 3D CHEMICAL & THERMODYNAMIC REACTIONS ENGINE
+     *     (Combustion C12H23/C8H18, Zeldovich NOx & EGR, DOC/TWC Catalysis,
+     *      DPF SiC Soot Capture & 620°C Regeneration, R134a Phase Change, AGM Redox)
+     * ============================================================================ */
+    class ChemistryReactionManager {
+      constructor() {
+        this.group = new THREE.Group();
+        this.group.name = 'chemical_reactions_3d_root';
+        this.zones = [];
+        this.sootGrams = 8.4;
+        this.dpfTempC = 28;
+        this.regenTimer = 0;
+        this.selectedReactionId = null;
+        this.particleSpriteTex = this.createMoleculeSprite();
+      }
+
+      createMoleculeSprite() {
+        const cv = document.createElement('canvas');
+        cv.width = 64;
+        cv.height = 64;
+        const cx = cv.getContext('2d');
+        const grad = cx.createRadialGradient(32, 32, 3, 32, 32, 30);
+        grad.addColorStop(0.0, 'rgba(255,255,255,1.0)');
+        grad.addColorStop(0.35, 'rgba(255,255,255,0.85)');
+        grad.addColorStop(0.75, 'rgba(255,255,255,0.22)');
+        grad.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+        cx.fillStyle = grad;
+        cx.fillRect(0, 0, 64, 64);
+        const tex = new THREE.CanvasTexture(cv);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      clear() {
+        while (this.group.children.length > 0) {
+          this.group.remove(this.group.children[0]);
+        }
+        this.zones = [];
+        const calloutLayer = document.getElementById('chem-callouts-layer');
+        if (calloutLayer) calloutLayer.innerHTML = '';
+        const listEl = document.getElementById('chem-reactions-list');
+        if (listEl) listEl.innerHTML = '';
+      }
+
+      initForVehicle(vehicleRoot, meta, engine) {
+        this.clear();
+        vehicleRoot.add(this.group);
+        const specs = meta?.chemicalReactions || [];
+        const calloutLayer = document.getElementById('chem-callouts-layer');
+        const listEl = document.getElementById('chem-reactions-list');
+        if (!specs.length) return;
+
+        specs.forEach((rx) => {
+          const anchor = new THREE.Group();
+          anchor.position.set(...rx.pos);
+          this.group.add(anchor);
+
+          // 1. Glowing Reaction Zone Halo Ring + Core
+          const haloMat = new THREE.MeshBasicMaterial({
+            color: new THREE.Color(rx.color),
+            transparent: true,
+            opacity: 0.42,
+            side: THREE.DoubleSide,
+            depthWrite: false
+          });
+          const haloRing = new THREE.Mesh(new THREE.RingGeometry(0.052, 0.068, 28), haloMat);
+          anchor.add(haloRing);
+
+          let dpfCoreMesh = null;
+          let dpfCoreMat = null;
+          if (rx.kind === 'dpf' || rx.kind === 'catalyst') {
+            dpfCoreMat = new THREE.MeshStandardMaterial({
+              color: rx.kind === 'dpf' ? 0x27272a : 0x1e3a5f,
+              emissive: new THREE.Color(rx.kind === 'dpf' ? 0x000000 : 0x0ea5e9),
+              emissiveIntensity: rx.kind === 'dpf' ? 0.0 : 0.35,
+              roughness: 0.4,
+              metalness: 0.5,
+              transparent: true,
+              opacity: 0.78
+            });
+            dpfCoreMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.13, 20, 1, false), dpfCoreMat);
+            dpfCoreMesh.rotation.x = Math.PI / 2 + 0.35;
+            anchor.add(dpfCoreMesh);
+          } else if (rx.kind === 'battery') {
+            // 6 Translucent Lead / Lead-Dioxide (Pb / PbO2) Electrochemical AGM Cell Plates!
+            for (let c = 0; c < 6; c++) {
+              const plate = new THREE.Mesh(
+                new THREE.BoxGeometry(0.012, 0.085, 0.11),
+                new THREE.MeshStandardMaterial({
+                  color: c % 2 === 0 ? 0x64748b : 0x78350f,
+                  emissive: c % 2 === 0 ? 0x0284c7 : 0xd97706,
+                  emissiveIntensity: 0.32,
+                  transparent: true,
+                  opacity: 0.72
+                })
+              );
+              plate.position.set((c - 2.5) * 0.036, -0.04, 0);
+              anchor.add(plate);
+            }
+          }
+
+          // 2. 48 Animated 3D Molecular Reactant -> Product Particles
+          const count = 48;
+          const positions = new Float32Array(count * 3);
+          const colors = new Float32Array(count * 3);
+          const seeds = new Float32Array(count);
+          for (let i = 0; i < count; i++) {
+            seeds[i] = i / count + Math.random() * 0.02;
+          }
+          const pGeo = new THREE.BufferGeometry();
+          pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+          const pMat = new THREE.PointsMaterial({
+            size: 0.036,
+            map: this.particleSpriteTex,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.94,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          });
+          const points = new THREE.Points(pGeo, pMat);
+          anchor.add(points);
+
+          // 3. Projected 3D Screen Callout Badge
+          const coEl = document.createElement('div');
+          coEl.className = 'chem-callout';
+          coEl.style.setProperty('--chem-color', rx.color);
+          coEl.innerHTML = `
+            <div class="chem-co-title"><span>${rx.title}</span></div>
+            <div class="chem-co-eq">${rx.shortEq}</div>
+            <div class="chem-co-live" data-live-co="${rx.id}">En attente...</div>
+          `;
+          coEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            this.focusReaction(rx, engine);
+          });
+          if (calloutLayer) calloutLayer.appendChild(coEl);
+
+          // 4. Live Chemistry Lab Drawer Card
+          const cardEl = document.createElement('div');
+          cardEl.className = 'chem-reaction-card';
+          cardEl.style.setProperty('--chem-color', rx.color);
+          cardEl.dataset.rxCard = rx.id;
+          cardEl.innerHTML = `
+            <div class="chem-rc-top">
+              <span>${rx.title}</span>
+              <span class="chem-rc-temp" data-rx-temp="${rx.id}">24°C</span>
+            </div>
+            <div class="chem-rc-formula">${rx.formula}</div>
+            <div class="chem-rc-metrics">
+              <span data-rx-rate="${rx.id}">Cinétique : 0.0 g/s</span>
+              <span data-rx-eff="${rx.id}">État : Repos</span>
+            </div>
+          `;
+          cardEl.addEventListener('click', () => this.focusReaction(rx, engine));
+          if (listEl) listEl.appendChild(cardEl);
+
+          this.zones.push({
+            rx,
+            anchor,
+            basePos: new THREE.Vector3(...rx.pos),
+            haloRing,
+            dpfCoreMesh,
+            dpfCoreMat,
+            points,
+            seeds,
+            coEl,
+            cardEl,
+            phase: 0
+          });
+        });
+      }
+
+      focusReaction(rx, engine) {
+        this.selectedReactionId = rx.id;
+        document.querySelectorAll('.chem-reaction-card').forEach((c) => {
+          c.classList.toggle('active', c.dataset.rxCard === rx.id);
+        });
+        this.zones.forEach((z) => z.coEl.classList.toggle('selected', z.rx.id === rx.id));
+        if (rx.targetPartId && engine.registry.parts.has(rx.targetPartId)) {
+          engine.selectPart(rx.targetPartId, true);
+        } else {
+          const t = new THREE.Vector3(...rx.pos);
+          engine.flyToCameraCoords([t.x + 0.85, t.y + 0.45, t.z + 0.95], [t.x, t.y, t.z]);
+        }
+      }
+
+      triggerDpfRegeneration(engine) {
+        if (!engine.sim.engineRunning) {
+          engine.audio.resumeIfNeeded();
+          engine.sim.engineRunning = true;
+          engine.sim.targetRpm = Math.max(engine.sim.targetRpm, 2100);
+          const rpmSlider = document.getElementById('slider-rpm');
+          if (rpmSlider) rpmSlider.value = String(engine.sim.targetRpm);
+        }
+        engine.sim.dpfRegenActive = true;
+        this.regenTimer = 14.0; // 14 seconds active post-injection thermal regeneration at 625°C!
+      }
+
+      update(dt, engine) {
+        const sim = engine.sim;
+        const meta = engine.simHooks?.engineMeta;
+        const isDiesel = meta ? meta.isDiesel !== false : true;
+        const faultEffects = engine.getActiveFaultEffects();
+
+        this.group.visible = Boolean(sim.chemistryOn);
+        const calloutLayer = document.getElementById('chem-callouts-layer');
+        if (calloutLayer) calloutLayer.classList.toggle('active', Boolean(sim.chemistryOn));
+
+        // Live stoichiometry & chemical reaction rates calculation (runs continuously)
+        const rpm = sim.engineRunning ? sim.currentRpm : 0;
+        const minRpm = meta?.idleRpm || 800;
+        const maxRpm = meta?.maxRpm || 4500;
+        const load = rpm > 300 ? Math.max(0.05, Math.min(1.15, (rpm - minRpm * 0.7) / Math.max(1000, maxRpm - minRpm))) : 0;
+
+        // Air & Fuel mass flows (g/s)
+        const airFlowGs = rpm > 300 ? (isDiesel ? 16.5 + load * 118.0 : 11.0 + load * 105.0) * (faultEffects.has('no_boost') ? 0.56 : 1.0) : 0;
+        let lambda = 0;
+        let fuelFlowGs = 0;
+        if (rpm > 300) {
+          if (isDiesel) {
+            lambda = sim.dpfRegenActive ? 1.12 : (4.2 - load * 2.75); // Lean diesel 4.2 at idle -> 1.45 full load
+            fuelFlowGs = airFlowGs / (14.5 * Math.max(1.05, lambda));
+          } else {
+            lambda = 1.00; // Stoichiometric closed-loop Lambda = 1.00 on 2.0 TSI MED17.5
+            fuelFlowGs = airFlowGs / 14.7;
+          }
+        }
+        const co2Gs = fuelFlowGs * (isDiesel ? 3.16 : 3.09);
+        const h2oGs = fuelFlowGs * (isDiesel ? 1.24 : 1.42);
+        const combHeatKw = fuelFlowGs * (isDiesel ? 43.1 : 44.4);
+        const egrRatePct = (isDiesel && rpm > 300 && !sim.dpfRegenActive) ? Math.round(Math.max(5, 44 - load * 36)) : 0;
+        const noxPpm = rpm > 300 ? Math.round((isDiesel ? 65 + Math.pow(load, 1.35) * 290 : 35 + load * 120) * (1 - egrRatePct * 0.009)) : 0;
+
+        // DPF Soot accumulation & 620°C Active Post-Injection Regeneration kinetics (C + O2 -> CO2)
+        if (faultEffects.has('clogged_dpf')) {
+          this.sootGrams = Math.max(this.sootGrams, 38.5);
+        }
+        if (sim.dpfRegenActive) {
+          this.regenTimer -= dt;
+          this.dpfTempC += (628 - this.dpfTempC) * Math.min(1, dt * 1.8);
+          if (this.dpfTempC > 520) {
+            this.sootGrams = Math.max(0.4, this.sootGrams - dt * 2.6);
+          }
+          if (this.regenTimer <= 0 || this.sootGrams <= 0.45) {
+            sim.dpfRegenActive = false;
+            if (faultEffects.has('clogged_dpf')) {
+              engine.clearAllVcdsFaults(); // Regeneration clears P2463 soot overload!
+            }
+          }
+        } else {
+          const targetExhT = rpm > 300 ? (245 + load * 215) : 24;
+          this.dpfTempC += (targetExhT - this.dpfTempC) * Math.min(1, dt * 0.9);
+          if (isDiesel && rpm > 300) {
+            this.sootGrams = Math.min(45.0, this.sootGrams + dt * (0.008 + load * 0.025));
+          }
+        }
+
+        // Update Chemistry Lab Header Summary Pills
+        const elLambda = document.getElementById('chem-val-lambda');
+        const elCo2 = document.getElementById('chem-val-co2');
+        const elNox = document.getElementById('chem-val-nox');
+        const elSoot = document.getElementById('chem-val-soot');
+        if (elLambda) elLambda.textContent = rpm > 300 ? lambda.toFixed(2) : '∞';
+        if (elCo2) elCo2.textContent = `${co2Gs.toFixed(1)} g/s`;
+        if (elNox) elNox.textContent = `${noxPpm} ppm`;
+        if (elSoot) elSoot.textContent = isDiesel ? `${this.sootGrams.toFixed(1)} g` : 'N.A. (TSI)';
+
+        if (!sim.chemistryOn || !this.zones.length) return;
+
+        const cA = new THREE.Color();
+        const cB = new THREE.Color();
+        const tmpProj = new THREE.Vector3();
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+
+        for (const z of this.zones) {
+          const { rx } = z;
+          // Track exploded position of target organ!
+          const targetPart = rx.targetPartId ? engine.registry.parts.get(rx.targetPartId) : null;
+          z.anchor.position.copy(z.basePos);
+          if (targetPart && engine.globalExplode > 0.001) {
+            z.anchor.position.addScaledVector(targetPart.explodeVec, engine.globalExplode * targetPart.presetExplodeWeight);
+          }
+
+          // Orient halo ring toward camera
+          z.haloRing.quaternion.copy(engine.camera.quaternion);
+          const pulse = 1.0 + Math.sin(sim.faultClock * 4.5) * 0.12;
+          z.haloRing.scale.setScalar(pulse);
+
+          // Determine zone activity, temperature, rate string, and reactant/product colors
+          let activeRate = 0.25;
+          let liveText = '';
+          let tempStr = '24°C';
+          let rateStr = '';
+          let effStr = '';
+
+          if (rx.kind === 'combustion') {
+            activeRate = rpm > 300 ? 0.8 + load * 2.8 : 0.0;
+            const flameK = rpm > 300 ? Math.round(1820 + load * 460) : 297;
+            tempStr = `${flameK} K`;
+            rateStr = `CO₂: ${co2Gs.toFixed(1)} g/s • H₂O: ${h2oGs.toFixed(1)} g/s`;
+            effStr = `ΔH: ${combHeatKw.toFixed(0)} kW`;
+            liveText = rpm > 300 ? `${flameK} K • ${co2Gs.toFixed(1)} g/s CO₂` : 'Injection coupée';
+            cA.setHex(0x00d2ff); // O2 + Fuel
+            cB.setHex(0xff6a00); // Exothermic Flame + CO2
+          } else if (rx.kind === 'egr') {
+            activeRate = rpm > 300 ? 0.5 + (egrRatePct / 45) * 1.6 : 0.0;
+            tempStr = rpm > 300 ? `${Math.round(420 - egrRatePct * 3.8)}°C` : '24°C';
+            rateStr = `Vanne EGR : ${egrRatePct}% ouverte`;
+            effStr = `NOx : ${noxPpm} ppm`;
+            liveText = `EGR ${egrRatePct}% • NOx ${noxPpm} ppm`;
+            cA.setHex(0xa855f7); // NOx radicals
+            cB.setHex(0x2dd4bf); // Cooled CO2/H2O inert gas
+          } else if (rx.kind === 'catalyst') {
+            activeRate = rpm > 300 ? 0.7 + load * 1.9 : 0.0;
+            const catT = Math.round(this.dpfTempC * 0.92);
+            const conv = catT > 210 ? (98.4 + Math.min(1.2, load)).toFixed(1) : '34.0';
+            tempStr = `${catT}°C`;
+            rateStr = `Oxydation CO/HC : ${conv}%`;
+            effStr = catT > 210 ? 'Pt/Pd Actif' : 'Préchauffage';
+            liveText = `${catT}°C • Conv. ${conv}%`;
+            cA.setHex(0xfacc15); // Unburned CO / HC
+            cB.setHex(0x38bdf8); // Clean CO2 + H2O
+          } else if (rx.kind === 'dpf') {
+            activeRate = sim.dpfRegenActive ? 3.2 : (rpm > 300 ? 0.6 + load * 1.3 : 0.0);
+            const tDpf = Math.round(this.dpfTempC);
+            tempStr = `${tDpf}°C`;
+            rateStr = `Charge suies : ${this.sootGrams.toFixed(1)} g`;
+            effStr = sim.dpfRegenActive ? '🔥 RÉGÉN. 620°C' : (this.sootGrams > 30 ? '⚠ COLMATÉ' : 'Filtration 99.6%');
+            liveText = sim.dpfRegenActive ? `🔥 RÉGÉN ${tDpf}°C • ${this.sootGrams.toFixed(1)}g` : `Suies ${this.sootGrams.toFixed(1)} g • ${tDpf}°C`;
+            cA.setHex(sim.dpfRegenActive ? 0xff4500 : 0x52525b); // Soot C / Burning Ember
+            cB.setHex(sim.dpfRegenActive ? 0x38bdf8 : 0x94a3b8); // Oxidized CO2
+            if (z.dpfCoreMat) {
+              if (sim.dpfRegenActive || tDpf > 500) {
+                const glow = Math.min(1, (tDpf - 350) / 270);
+                z.dpfCoreMat.emissive.setRGB(1.0 * glow, 0.28 * glow, 0.02);
+                z.dpfCoreMat.emissiveIntensity = 2.4 * glow;
+              } else {
+                z.dpfCoreMat.emissive.setHex(0x000000);
+                z.dpfCoreMat.emissiveIntensity = 0;
+              }
+            }
+          } else if (rx.kind === 'ac') {
+            activeRate = sim.acOn ? 1.65 : 0.0;
+            tempStr = sim.acOn ? '+4°C / 58°C' : '24°C';
+            const coolKw = sim.acOn ? (3.6 + load * 1.8).toFixed(1) : '0.0';
+            rateStr = sim.acOn ? 'BP 2,2 bar ⇄ HP 16,4 bar' : 'Compresseur OFF';
+            effStr = `Froid : ${coolKw} kW`;
+            liveText = sim.acOn ? `Évap. +4°C • ${coolKw} kW` : 'AC OFF (R134a repos)';
+            cA.setHex(0xff2a2a); // High-pressure warm R134a
+            cB.setHex(0x00f5ff); // Low-pressure endothermic cold mist
+          } else if (rx.kind === 'battery') {
+            const charging = rpm > 300;
+            const discharging = !charging && (sim.lightsOn || sim.hazardsOn || sim.acOn);
+            activeRate = charging ? 1.45 : (discharging ? -0.95 : 0.18);
+            const amps = charging ? `+${(24 + load * 38).toFixed(1)} A` : (discharging ? '-16.4 A' : '-0.3 A');
+            tempStr = charging ? '14.2 V' : '12.5 V';
+            rateStr = `Courant : ${amps}`;
+            effStr = charging ? 'Charge PbO₂/Pb' : (discharging ? 'Décharge → PbSO₄' : 'Veille CAN');
+            liveText = `${tempStr} • ${amps} (${charging ? 'Charge' : 'Décharge'})`;
+            cA.setHex(0xfacc15); // Electrons e-
+            cB.setHex(0x22c55e); // H2SO4 / SO4^2- ions
+          }
+
+          z.phase = (z.phase + dt * Math.abs(activeRate)) % 1.0;
+
+          // Update 3D molecular particle cloud positions & reactant->product color transition
+          const posAttr = z.points.geometry.getAttribute('position');
+          const colAttr = z.points.geometry.getAttribute('color');
+          const dirSign = activeRate >= 0 ? 1 : -1;
+
+          for (let i = 0; i < z.seeds.length; i++) {
+            const t = ((z.seeds[i] + z.phase * dirSign) % 1.0 + 1.0) % 1.0;
+            const angle = i * 2.39996 + sim.faultClock * 1.8;
+            let px = 0, py = 0, pz = 0;
+
+            if (rx.kind === 'combustion') {
+              // Implode O2 + C12H23 reactants toward TDC center (t < 0.45), flash & explode CO2/H2O outward (t >= 0.45)!
+              const rad = t < 0.45 ? (0.45 - t) * 0.34 : (t - 0.45) * 0.38;
+              px = Math.cos(angle) * rad;
+              py = Math.sin(angle * 1.3) * rad * 0.85;
+              pz = Math.sin(angle) * rad * 1.1;
+            } else if (rx.kind === 'battery') {
+              // Linear ion migration across the 6 AGM Pb/PbO2 plates along X
+              px = (t - 0.5) * 0.24;
+              py = -0.03 + Math.sin(angle + t * 6.28) * 0.032;
+              pz = Math.cos(angle * 0.7) * 0.055;
+            } else {
+              // Axial flow stream through catalyst / DPF / EGR / AC evaporator
+              const spread = 0.035 + Math.sin(t * Math.PI) * 0.03;
+              px = Math.cos(angle) * spread;
+              py = Math.sin(angle) * spread;
+              pz = (0.5 - t) * 0.24;
+            }
+
+            posAttr.setXYZ(i, px, py, pz);
+            const mix = Math.abs(activeRate) < 0.05 ? 0.2 : t;
+            colAttr.setXYZ(
+              i,
+              THREE.MathUtils.lerp(cA.r, cB.r, mix),
+              THREE.MathUtils.lerp(cA.g, cB.g, mix),
+              THREE.MathUtils.lerp(cA.b, cB.b, mix)
+            );
+          }
+          posAttr.needsUpdate = true;
+          colAttr.needsUpdate = true;
+          z.points.visible = Math.abs(activeRate) > 0.02 || rx.kind === 'dpf';
+
+          // Update DOM text
+          const coLive = z.coEl.querySelector(`[data-live-co="${rx.id}"]`);
+          if (coLive) coLive.textContent = liveText;
+          const elT = z.cardEl.querySelector(`[data-rx-temp="${rx.id}"]`);
+          const elR = z.cardEl.querySelector(`[data-rx-rate="${rx.id}"]`);
+          const elE = z.cardEl.querySelector(`[data-rx-eff="${rx.id}"]`);
+          if (elT) elT.textContent = tempStr;
+          if (elR) elR.textContent = rateStr;
+          if (elE) elE.textContent = effStr;
+
+          // Project 3D anchor to 2D viewport for floating callout badge
+          tmpProj.copy(z.anchor.position);
+          tmpProj.y += 0.11;
+          tmpProj.project(engine.camera);
+          if (tmpProj.z > 1.0 || tmpProj.z < -1.0) {
+            z.coEl.style.display = 'none';
+          } else {
+            const sx = (tmpProj.x * 0.5 + 0.5) * w;
+            const sy = (-tmpProj.y * 0.5 + 0.5) * h;
+            if (sx < 40 || sx > w - 40 || sy < 58 || sy > h - 135) {
+              z.coEl.style.display = 'none';
+            } else {
+              z.coEl.style.display = 'block';
+              z.coEl.style.left = `${sx.toFixed(1)}px`;
+              z.coEl.style.top = `${sy.toFixed(1)}px`;
+            }
+          }
+        }
+      }
+    }
+
+    /* ============================================================================
      * 8. ENGINE3D — REAL-TIME PBR VIEWPORT, EXPLODED VIEWS, RAYCAST & KINEMATICS
      * ============================================================================ */
     class Engine3D {
@@ -8493,8 +9777,10 @@
         this.cad = new CADGeometryBuilder();
         this.flows = new FlowCircuitManager(this.cad);
         this.audio = new AudioEngineV6TDI();
+        this.chemistry = new ChemistryReactionManager();
+        this.loadSeqId = 0;
 
-        // Simulation state
+        // Simulation state (with Automatic Multitronic 0AW / DSG6 & 3D Chemistry Lab)
         this.sim = {
           engineRunning: false,
           targetRpm: 830,
@@ -8502,8 +9788,15 @@
           crankAngle: 0,
           wheelAngle: 0,
           speedKmh: 0,
-          gear: 'N',
+          gear: 'P',
+          autoStep: 1,
+          manualStep: 1,
+          cvtRatio: 2.40,
+          activeRatio: 0,
+          gearReadout: 'P • LOCK',
           cutawayOn: false,
+          chemistryOn: false,
+          dpfRegenActive: false,
           acOn: false,
           lightsOn: false,
           hazardsOn: false,
@@ -8700,23 +9993,122 @@
       }
 
       resetSceneForNewVehicle() {
+        this.loadSeqId++;
         while (this.vehicleRoot.children.length > 0) {
           this.vehicleRoot.remove(this.vehicleRoot.children[0]);
         }
         this.fasteners.clear();
         this.flows.clear();
+        this.chemistry.clear();
         this.registry.clear();
         this.simHooks = null;
         this.globalExplode = 0;
         this.targetExplode = 0;
         this.sim.cutawayOn = false;
+        this.sim.dpfRegenActive = false;
         this.sim.activeFaults.clear();
-        this.sim.gear = 'N';
+        this.sim.gear = 'P';
+        this.sim.autoStep = 1;
+        this.sim.manualStep = 1;
+        this.sim.speedKmh = 0;
+        this.sim.gearReadout = 'P • LOCK';
       }
 
       loadBlueprintById(bpId) {
+        if (bpId === 'audi_r8_v10_blender') {
+          const brandSvg = document.getElementById('brand-logo-svg');
+          if (brandSvg) {
+            brandSvg.innerHTML =
+              '<circle cx="21" cy="21" r="16"></circle><circle cx="47" cy="21" r="16"></circle><circle cx="73" cy="21" r="16"></circle><circle cx="99" cy="21" r="16"></circle>';
+          }
+          this.importer
+            .loadMetricBlenderVehicle('./models/audi_r8_v10_blender.glb', {
+              title: 'AUDI R8 5.2 FSI V10 QUATTRO (TYP 42) — 525 CH (BLENDER 4.0)',
+              subtitle: 'MOTEUR V10 5204 CM³ CENTRAL AR • CHÂSSIS ASF ALUMINIUM • BOÎTE AUTO R-TRONIC 6 • MODÈLE BLENDER .GLB',
+              oemPrefix: '420-R8',
+              defaultPaint: '#cbd5e1',
+              isCustomVehicle: false
+            })
+            .then(() => {
+              const r8Meta = {
+                isDiesel: false,
+                cylinders: 10,
+                idleRpm: 880,
+                maxRpm: 8700,
+                transmissionType: 'dsg6_dq250',
+                transmissionLabel: 'R-TRONIC 6',
+                stepRatios: [3.12, 2.08, 1.52, 1.18, 0.94, 0.76],
+                reverseRatio: -2.85,
+                finalDrive: 3.46,
+                upshiftSpeedsD: [35, 68, 104, 145, 195],
+                upshiftSpeedsS: [62, 105, 148, 196, 248],
+                ecuHeader: 'VCDS / VAG-COM • ADRESSE 01 & 11 : DOUBLE BOSCH MED9.1.2 (5.2 V10 FSI) + R-TRONIC',
+                vcdsFaults: [],
+                chemicalReactions: [
+                  {
+                    id: 'r8_comb_v10',
+                    title: '1. Combustion FSI V10 5.2L (8 700 tr/min)',
+                    shortEq: '2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O',
+                    formula: '2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O + ΔH (44,4 MJ/kg • Injection directe FSI 120 bar)',
+                    color: '#ff6a00',
+                    kind: 'combustion',
+                    pos: [0.0, 0.56, -0.76],
+                    targetPartId: null
+                  },
+                  {
+                    id: 'r8_twc_cat',
+                    title: '2. Double Catalyseur 3 Voies Inox (Pt/Pd/Rh)',
+                    shortEq: '2 CO + 2 NO → 2 CO₂ + N₂',
+                    formula: '2 CO + 2 NO → 2 CO₂ + N₂  |  2 CₓHᵧ + O₂ → CO₂ + H₂O (Silencieux Titane)',
+                    color: '#38bdf8',
+                    kind: 'catalyst',
+                    pos: [0.0, 0.42, -1.78],
+                    targetPartId: null
+                  },
+                  {
+                    id: 'r8_ac_front',
+                    title: '3. Condenseur Frontal R134a (CH₂FCF₃)',
+                    shortEq: 'R134a(gaz HP) → R134a(liq) + Q',
+                    formula: 'CH₂FCF₃ (16,4 bar • 58°C) → CH₂FCF₃ (liquide sous-refroidi) + ΔH_cond',
+                    color: '#00f5ff',
+                    kind: 'ac',
+                    pos: [0.0, 0.40, 1.90],
+                    targetPartId: null
+                  },
+                  {
+                    id: 'r8_agm_front',
+                    title: '4. Batterie Avant 12V & Double ECU MED9.1',
+                    shortEq: 'PbO₂ + Pb + 2 H₂SO₄ ⇄ 2 PbSO₄ + 2 H₂O',
+                    formula: 'PbO₂ + Pb + 2 H₂SO₄ ⇄ 2 PbSO₄ + 2 H₂O (E° = 2,04 V/cell × 6 = 12,2–14,2 V)',
+                    color: '#22c55e',
+                    kind: 'battery',
+                    pos: [0.0, 0.44, 1.56],
+                    targetPartId: null
+                  }
+                ]
+              };
+              this.simHooks = { engineMeta: r8Meta };
+              const gbLbl = document.getElementById('gearbox-type-label');
+              if (gbLbl) gbLbl.textContent = r8Meta.transmissionLabel;
+              const rpmSlider = document.getElementById('slider-rpm');
+              if (rpmSlider) {
+                rpmSlider.max = String(r8Meta.maxRpm);
+                this.sim.targetRpm = r8Meta.idleRpm;
+                rpmSlider.value = String(this.sim.targetRpm);
+              }
+              this.chemistry.initForVehicle(this.vehicleRoot, r8Meta, this);
+              if (this.sim.chemistryOn) this.applyChemistryGhosting(true);
+              this.registry.notify();
+            })
+            .catch(() => {
+              // Fallback if offline
+            });
+          return;
+        }
+
         const bp = BUILTIN_BLUEPRINTS[bpId] || VehicleBlueprint_AudiA5_27TDI;
         this.resetSceneForNewVehicle();
+        const mySeq = this.loadSeqId;
         this.currentBlueprint = bp;
         this.fasteners.initDefinitions();
         this.simHooks = this.currentBlueprint.build({
@@ -8731,6 +10123,10 @@
         const meta = this.simHooks?.engineMeta;
         if (meta) {
           this.setBodyPaintColor(meta.defaultPaint || '#1b3654');
+          this.sim.cvtRatio = meta.stepRatios?.[0] || 2.40;
+          const gbLbl = document.getElementById('gearbox-type-label');
+          if (gbLbl) gbLbl.textContent = meta.transmissionLabel || 'AUTO 0AW';
+
           const rpmSlider = document.getElementById('slider-rpm');
           if (rpmSlider) {
             rpmSlider.max = String(meta.maxRpm || 4500);
@@ -8744,6 +10140,18 @@
                 ? '<circle cx="60" cy="21" r="18"></circle><path d="M49 9 L56 27 L60 17 L64 27 L71 9 M47 16 L60 36 L73 16"></path>'
                 : '<circle cx="21" cy="21" r="16"></circle><circle cx="47" cy="21" r="16"></circle><circle cx="73" cy="21" r="16"></circle><circle cx="99" cy="21" r="16"></circle>';
           }
+
+          // Initialize 3D Real-Time Chemical & Thermodynamic Reaction Zones
+          this.chemistry.initForVehicle(this.vehicleRoot, meta, this);
+
+          // Asynchronously graft high-precision Blender 4.0 Catmull-Clark + CSG Boolean meshes!
+          if (meta.blenderGlbUrl) {
+            this.applyBlenderGLBEnhancement(meta.blenderGlbUrl, mySeq);
+          }
+        }
+
+        if (this.sim.chemistryOn) {
+          this.applyChemistryGhosting(true);
         }
 
         this.finishVehicleLoad({
@@ -8751,6 +10159,110 @@
           subtitle: this.currentBlueprint.subtitle,
           isCustomVehicle: false
         });
+      }
+
+      applyBlenderGLBEnhancement(glbUrl, expectedSeq) {
+        const H = this.simHooks;
+        const adaptMat = (m) => {
+          if (!m) return m;
+          const nm = (m.name || '').toUpperCase();
+          if (nm.startsWith('BODY_PAINT')) return this.cad.materials.audiBodyPaint;
+          if (nm.startsWith('GLASS_CLEAR')) return this.cad.materials.headlightLens;
+          if (nm.startsWith('GLASS')) return this.cad.materials.tintedGlass;
+          if (nm.startsWith('CHROME')) return this.cad.materials.audiChrome;
+          if (nm.startsWith('DRL_LED') && H?.drlMats?.[0]) return H.drlMats[0];
+          if (nm.startsWith('TURN_LED') && H?.turnMats?.[0]) return H.turnMats[0];
+          if (nm.startsWith('TAIL_LED') && H?.tailMats?.[0]) return H.tailMats[0];
+          if (nm.startsWith('BRAKE_LED') && H?.brakeMats?.[0]) return H.brakeMats[0];
+          m.envMapIntensity = 1.18;
+          return m;
+        };
+
+        const prepareCloneForPart = (sourceNode, record, applyInverseRest = true) => {
+          const clone = sourceNode.clone(true);
+          if (applyInverseRest) {
+            const invQuat = record.restLocalQuat.clone().invert();
+            clone.position.copy(sourceNode.position).sub(record.restLocalPos).applyQuaternion(invQuat);
+            clone.quaternion.copy(sourceNode.quaternion).premultiply(invQuat);
+          }
+          clone.traverse((ch) => {
+            if (ch.isMesh) {
+              ch.castShadow = true;
+              ch.receiveShadow = true;
+              ch.material = Array.isArray(ch.material) ? ch.material.map(adaptMat) : adaptMat(ch.material);
+              ch.userData.partId = record.id;
+              ch.userData.origMaterial = ch.material;
+            }
+          });
+          return clone;
+        };
+
+        const replacePartChildren = (record, sourceNode, applyInverseRest = true) => {
+          if (!record || !record.object3D || !sourceNode) return;
+          const container = record.object3D;
+          // Preserve SpotLights and their target Object3Ds so functional headlight beams remain intact
+          const keepSet = new Set();
+          for (const c of container.children) {
+            if (c.isLight) {
+              keepSet.add(c);
+              if (c.target) keepSet.add(c.target);
+            }
+          }
+          for (let i = container.children.length - 1; i >= 0; i--) {
+            const c = container.children[i];
+            if (!keepSet.has(c)) {
+              container.remove(c);
+            }
+          }
+          const clone = prepareCloneForPart(sourceNode, record, applyInverseRest);
+          container.add(clone);
+        };
+
+        this.importer.gltfLoader.load(
+          glbUrl,
+          (gltf) => {
+            if (this.loadSeqId !== expectedSeq) return;
+            const aliasMap = {
+              body_tinted_glazing: 'coupe_glazing_set'
+            };
+
+            const namedNodes = new Map();
+            for (const child of gltf.scene.children) {
+              if (child.name) namedNodes.set(child.name, child);
+            }
+
+            // 1. Graft direct matching part IDs (subdivided bodywork, bumpers, doors, glazing, mirrors, etc.)
+            for (const [rawName, node] of namedNodes.entries()) {
+              const targetId = aliasMap[rawName] || rawName;
+              const rec = this.registry.parts.get(targetId);
+              if (rec) {
+                replacePartChildren(rec, node, true);
+              }
+            }
+
+            // 2. Graft Blender CSG Boolean 18" Alloy Wheels onto all 4 corners (preserving 20 anchored lug bolts & steering!)
+            const wheelMappings = [
+              { src: 'wheel_sline_left',  targets: ['wheel_assembly_fl', 'wheel_assembly_rl'] },
+              { src: 'wheel_sline_right', targets: ['wheel_assembly_fr', 'wheel_assembly_rr'] },
+              { src: 'wheel_detroit_left',  targets: ['gti_wheel_fl', 'gti_wheel_rl'] },
+              { src: 'wheel_detroit_right', targets: ['gti_wheel_fr', 'gti_wheel_rr'] }
+            ];
+            for (const wm of wheelMappings) {
+              const wheelProto = namedNodes.get(wm.src);
+              if (!wheelProto) continue;
+              for (const tid of wm.targets) {
+                const wRec = this.registry.parts.get(tid);
+                if (wRec) replacePartChildren(wRec, wheelProto, false);
+              }
+            }
+
+            this.registry.notify();
+          },
+          undefined,
+          () => {
+            // Silently retain procedural fallback when opened offline via file://
+          }
+        );
       }
 
       loadDefaultBlueprint() {
@@ -8761,6 +10273,7 @@
       toggleCutaway() {
         this.sim.cutawayOn = !this.sim.cutawayOn;
         const ghostIds = this.simHooks?.engineMeta?.cutawayGhostIds || [
+          'v6_tdi_acoustic_cover',
           'v6_cgi_block',
           'v6_cyl_head_right',
           'v6_cyl_head_left',
@@ -8774,7 +10287,7 @@
             p.isGhosted = this.sim.cutawayOn;
           }
           if (p.isExteriorShell) {
-            p.autoObstructorGhost = this.sim.cutawayOn;
+            p.autoObstructorGhost = this.sim.cutawayOn || this.sim.chemistryOn;
           }
         }
 
@@ -8785,6 +10298,41 @@
           }
           const cam = this.currentBlueprint.cameraPresets?.engine;
           if (cam) this.flyToCameraCoords(cam.pos, cam.target);
+        }
+        this.registry.notify();
+      }
+
+      applyChemistryGhosting(active) {
+        for (const p of this.registry.parts.values()) {
+          if (p.isExteriorShell || p.id === 'v6_tdi_acoustic_cover') {
+            p.autoObstructorGhost = active || this.sim.cutawayOn;
+          }
+        }
+      }
+
+      toggleChemistry(forceState = null) {
+        this.sim.chemistryOn = forceState !== null ? Boolean(forceState) : !this.sim.chemistryOn;
+        this.applyChemistryGhosting(this.sim.chemistryOn);
+        if (this.sim.chemistryOn && !this.sim.engineRunning) {
+          this.audio.resumeIfNeeded();
+          this.sim.engineRunning = true;
+        }
+        const drawer = document.getElementById('chemistry-drawer');
+        if (drawer) drawer.classList.toggle('open', this.sim.chemistryOn);
+        this.registry.notify();
+      }
+
+      shiftTiptronic(delta) {
+        const maxSteps = this.simHooks?.engineMeta?.stepRatios?.length || 8;
+        if (this.sim.gear !== 'M') {
+          this.sim.manualStep = Math.max(1, Math.min(maxSteps, this.sim.autoStep || 1));
+          this.sim.gear = 'M';
+        } else {
+          this.sim.manualStep = Math.max(1, Math.min(maxSteps, this.sim.manualStep + delta));
+        }
+        if (!this.sim.engineRunning) {
+          this.audio.resumeIfNeeded();
+          this.sim.engineRunning = true;
         }
         this.registry.notify();
       }
@@ -9168,8 +10716,8 @@
             // Erratic fuel-starvation / misfire RPM oscillation
             effectiveTargetRpm += Math.sin(this.sim.faultClock * 13.5) * 145 + Math.cos(this.sim.faultClock * 23.0) * 65;
           }
-          if (this.sim.brakePressed && this.sim.gear !== 'N') {
-            effectiveTargetRpm = Math.max(meta?.idleRpm || 800, effectiveTargetRpm * 0.72);
+          if (this.sim.brakePressed && this.sim.gear !== 'N' && this.sim.gear !== 'P') {
+            effectiveTargetRpm = Math.max(meta?.idleRpm || 800, effectiveTargetRpm * 0.76);
           }
         }
 
@@ -9182,8 +10730,9 @@
         // Web Audio Synthesizer update (V6 TDI or L4 2.0 TSI + fault acoustics)
         this.audio.update(this.sim.engineRunning, this.sim.currentRpm, meta, faultEffects);
 
-        // Update dynamic fluid & electrical flow tubes
+        // Update dynamic fluid & electrical flow tubes + 3D Chemical & Thermodynamic Reactions
         this.flows.update(clampedDt, this.sim);
+        this.chemistry.update(clampedDt, this);
 
         // Steering & Braking smooth actuators
         const targetSteerRad = THREE.MathUtils.degToRad(this.sim.steerDeg);
@@ -9192,20 +10741,102 @@
         const targetBrake = this.sim.brakePressed ? 1.0 : 0.0;
         this.sim.brakeAnim += (targetBrake - this.sim.brakeAnim) * Math.min(1, clampedDt * 16);
 
-        // 6-Speed Gearbox Ratio & Wheel Speed Calculation
-        const ratios = meta?.gearRatios || { R: -3.40, N: 0, '1': 3.67, '2': 2.05, '3': 1.37, '4': 1.03, '5': 0.80, '6': 0.66 };
-        const finalDrive = meta?.finalDrive || 3.89;
-        const activeRatio = ratios[this.sim.gear] || 0;
+        // Automatic Gearbox Kinematics: Multitronic 0AW CVT (8 virtual Tiptronic steps) & DSG6 DQ250 Dual-Clutch!
+        const stepRatios = meta?.stepRatios || [2.400, 1.810, 1.405, 1.115, 0.895, 0.720, 0.545, 0.382];
+        const maxSteps = stepRatios.length;
+        const revRatio = meta?.reverseRatio || -2.95;
+        const finalDrive = meta?.finalDrive || 4.10;
+        const isCVT = (meta?.transmissionType || 'cvt_multitronic_0aw') === 'cvt_multitronic_0aw';
+        const minRpm = meta?.idleRpm || 830;
+        const maxRpm = meta?.maxRpm || 4500;
+        const throttle = this.sim.engineRunning
+          ? Math.max(0, Math.min(1, (this.sim.currentRpm - minRpm) / Math.max(800, maxRpm - minRpm)))
+          : 0;
+
+        const gMode = this.sim.gear;
+        let activeRatio = 0;
         let wheelOmega = 0;
-        if (activeRatio !== 0 && this.sim.currentRpm > 50) {
-          const brakeDrag = 1.0 - this.sim.brakeAnim * 0.82;
-          wheelOmega = (omega / (activeRatio * finalDrive)) * brakeDrag;
+        const tireRadius = 0.326;
+
+        if (!this.sim.engineRunning || this.sim.currentRpm < 120 || gMode === 'P' || gMode === 'N') {
+          const decel = gMode === 'P' ? 22.0 : (3.5 + this.sim.brakeAnim * 28.0);
+          this.sim.speedKmh = Math.max(0, this.sim.speedKmh - decel * clampedDt);
+          activeRatio = 0;
+          this.sim.activeRatio = 0;
+          this.sim.gearReadout = gMode === 'P' ? 'P • LOCK' : 'N • LIBRE';
+        } else if (gMode === 'R') {
+          activeRatio = revRatio;
+          const targetRevSpeed = this.sim.brakePressed
+            ? 0
+            : Math.min(36, 5.5 + throttle * 30.5);
+          this.sim.speedKmh += (targetRevSpeed - this.sim.speedKmh) * Math.min(1, clampedDt * (this.sim.brakePressed ? 7.5 : 2.6));
+          if (this.sim.speedKmh < 0.2) this.sim.speedKmh = 0;
+          wheelOmega = -(this.sim.speedKmh / 3.6) / tireRadius;
           this.sim.wheelAngle = (this.sim.wheelAngle + wheelOmega * clampedDt) % (Math.PI * 400);
-          // Tire radius ~0.326m => v (m/s) = |wheelOmega| * 0.326 => km/h = v * 3.6
-          this.sim.speedKmh = Math.abs(wheelOmega) * 0.326 * 3.6;
+          this.sim.activeRatio = activeRatio;
+          this.sim.gearReadout = `R • ${Math.abs(revRatio).toFixed(2)}`;
         } else {
-          this.sim.speedKmh += (0 - this.sim.speedKmh) * Math.min(1, clampedDt * 6);
-          if (this.sim.speedKmh < 0.3) this.sim.speedKmh = 0;
+          // Forward Automatic ('D', 'S') or Sequential Tiptronic ('M')
+          if (gMode === 'D' || gMode === 'S') {
+            const upshifts = (gMode === 'S' ? meta?.upshiftSpeedsS : meta?.upshiftSpeedsD) || [18, 34, 52, 74, 98, 126, 156];
+            // Target road speed driven smoothly by throttle / RPM demand with realistic longitudinal inertia
+            const vMax = gMode === 'S' ? 242 : 234;
+            const creepKmh = gMode === 'S' ? 8.5 : 6.8;
+            const eqSpeed = this.sim.brakePressed
+              ? 0
+              : creepKmh + Math.pow(throttle, 0.84) * (vMax - creepKmh);
+
+            if (this.sim.brakePressed) {
+              this.sim.speedKmh = Math.max(0, this.sim.speedKmh - (46 * this.sim.brakeAnim + 8) * clampedDt);
+            } else if (this.sim.speedKmh < eqSpeed) {
+              const accelRate = (13.5 + throttle * 34.0) * (1 - this.sim.speedKmh / Math.max(15, eqSpeed * 1.12));
+              this.sim.speedKmh = Math.min(eqSpeed, this.sim.speedKmh + Math.max(2.2, accelRate) * clampedDt);
+            } else {
+              this.sim.speedKmh = Math.max(eqSpeed, this.sim.speedKmh - 11.5 * clampedDt);
+            }
+
+            // Automatic Step Selection (hysteresis-free lookup by current road speed & throttle kickdown)
+            const kickShift = throttle * 14.0;
+            let step = 1;
+            for (let i = 0; i < upshifts.length && i < maxSteps - 1; i++) {
+              if (this.sim.speedKmh >= upshifts[i] + kickShift) {
+                step = i + 2;
+              }
+            }
+            if (faultEffects.has('limp_rpm')) step = Math.min(step, 4); // Limp-home max 4th
+            this.sim.autoStep = step;
+
+            if (isCVT && gMode === 'D') {
+              // True Continuous Multitronic 0AW Variator Ratio in 'D' (smoothly glides between 2.400 and 0.382!)
+              const minR = stepRatios[maxSteps - 1];
+              const maxR = stepRatios[0];
+              const wTarget = Math.max(1.5, (this.sim.speedKmh / 3.6) / tireRadius);
+              const idealCvt = THREE.MathUtils.clamp(omega / (wTarget * finalDrive), minR, maxR);
+              this.sim.cvtRatio += (idealCvt - this.sim.cvtRatio) * Math.min(1, clampedDt * 4.5);
+              activeRatio = this.sim.cvtRatio;
+            } else {
+              // Sport 'S' stepped program or DSG6 dual-clutch automatic discrete gear shifts
+              const discreteR = stepRatios[step - 1];
+              this.sim.cvtRatio += (discreteR - this.sim.cvtRatio) * Math.min(1, clampedDt * 12.0);
+              activeRatio = discreteR;
+            }
+            this.sim.gearReadout = `${gMode}${step} • ${activeRatio.toFixed(2)}`;
+          } else {
+            // Sequential Tiptronic Manual Mode ('M1'..'M8' or 'M1'..'M6')
+            const mStep = Math.max(1, Math.min(maxSteps, this.sim.manualStep || 1));
+            activeRatio = stepRatios[mStep - 1];
+            this.sim.cvtRatio += (activeRatio - this.sim.cvtRatio) * Math.min(1, clampedDt * 12.0);
+            const brakeDrag = 1.0 - this.sim.brakeAnim * 0.88;
+            const directWheelOmega = (omega / (activeRatio * finalDrive)) * brakeDrag;
+            const targetMspeed = Math.abs(directWheelOmega) * tireRadius * 3.6;
+            this.sim.speedKmh += (targetMspeed - this.sim.speedKmh) * Math.min(1, clampedDt * 7.5);
+            this.sim.gearReadout = `M${mStep} • ${activeRatio.toFixed(2)}`;
+          }
+
+          if (this.sim.speedKmh < 0.15 && this.sim.brakePressed) this.sim.speedKmh = 0;
+          wheelOmega = (this.sim.speedKmh / 3.6) / tireRadius;
+          this.sim.wheelAngle = (this.sim.wheelAngle + wheelOmega * clampedDt) % (Math.PI * 400);
+          this.sim.activeRatio = activeRatio;
         }
 
         if (this.simHooks) {
@@ -9374,46 +11005,59 @@
             }
           }
 
-          // 6-Speed Gearbox Shafts, Sliding Synchronizer Sleeves, Interior Gear Shifter & Wheel Rotation!
+          // Automatic Multitronic 0AW CVT Variator / DSG6 Dual-Clutch Shafts, Conical Sheaves, Parking Pawl & Cabin Selector!
           if (H.gearboxNodes) {
             const gb = H.gearboxNodes;
             if (gb.isTransverseGearbox) {
               gb.priRotor.rotation.x = this.sim.crankAngle;
-              if (activeRatio !== 0) gb.secRotor.rotation.x += (omega / activeRatio) * clampedDt;
+              if (activeRatio !== 0) {
+                gb.secRotor.rotation.x += (wheelOmega * finalDrive) * clampedDt;
+              }
             } else {
               gb.priRotor.rotation.z = -this.sim.crankAngle;
               if (activeRatio !== 0) {
-                gb.secRotor.rotation.z -= (omega / activeRatio) * clampedDt;
+                gb.secRotor.rotation.z -= (wheelOmega * finalDrive) * clampedDt;
                 if (gb.diffRingRotor) gb.diffRingRotor.rotation.x = -this.sim.wheelAngle;
               }
-              // Slide active BorgWarner Synchronizer Dog-Clutch Sleeve axially onto engaged gear!
-              const g = this.sim.gear;
-              gb.synchroSleeves.forEach((sl, idx) => {
-                let offsetZ = 0;
-                if (idx === 0 && (g === '1' || g === 'R')) offsetZ = 0.024;
-                else if (idx === 0 && g === '2') offsetZ = -0.024;
-                else if (idx === 1 && g === '3') offsetZ = 0.024;
-                else if (idx === 1 && g === '4') offsetZ = -0.024;
-                else if (idx === 2 && g === '5') offsetZ = 0.024;
-                else if (idx === 2 && g === '6') offsetZ = -0.024;
-                sl.mesh.position.z += (sl.baseZ + offsetZ - sl.mesh.position.z) * Math.min(1, clampedDt * 14);
-              });
+
+              // Multitronic 0AW Continuous Variator Mechanics:
+              // Ratio norm 0.0 (Low 2.40:1 => pri sheaves wide apart, sec sheaves squeezed tight)
+              //         -> 1.0 (Overdrive 0.382:1 => pri sheaves squeezed tight, sec sheaves wide apart!)
+              if (gb.isMultitronicCVT) {
+                const rNorm = 1.0 - THREE.MathUtils.clamp((this.sim.cvtRatio - 0.382) / (2.400 - 0.382), 0, 1);
+                if (gb.priSlidingCone) {
+                  const targetPriZ = -0.076 + rNorm * 0.024;
+                  gb.priSlidingCone.position.z += (targetPriZ - gb.priSlidingCone.position.z) * Math.min(1, clampedDt * 10);
+                }
+                if (gb.secSlidingCone) {
+                  const targetSecZ = -0.040 + rNorm * 0.024;
+                  gb.secSlidingCone.position.z += (targetSecZ - gb.secSlidingCone.position.z) * Math.min(1, clampedDt * 10);
+                }
+                if (gb.cvtChainMesh) {
+                  // Slight pitch-envelope shift as chain climbs primary pulley and drops into secondary pulley
+                  gb.cvtChainMesh.position.y = (rNorm - 0.5) * 0.018;
+                  gb.cvtChainMesh.scale.x = 0.94 + Math.abs(rNorm - 0.5) * 0.16;
+                }
+                if (gb.parkPawlPivot) {
+                  // Drop locking pawl tooth into parking wheel teeth when 'P' is engaged!
+                  const pawlTargetRot = this.sim.gear === 'P' ? 0.24 : -0.22;
+                  gb.parkPawlPivot.rotation.z += (pawlTargetRot - gb.parkPawlPivot.rotation.z) * Math.min(1, clampedDt * 16);
+                }
+              }
             }
           }
 
-          // Interior Cabin H-Pattern Gear Shifter Lever Position
+          // Interior Cabin Automatic Multitronic / DSG Shift Gate Selector Position (P - R - N - D - S + lateral Tiptronic M)
           if (H.cabinGearShifter) {
-            const gMap = {
-              R: [-0.18, 0.22],
-              N: [0, 0],
-              '1': [-0.14, 0.18],
-              '2': [-0.14, -0.18],
-              '3': [0, 0.18],
-              '4': [0, -0.18],
-              '5': [0.14, 0.18],
-              '6': [0.14, -0.18]
+            const autoGateMap = {
+              P: [0.0,  0.22],
+              R: [0.0,  0.11],
+              N: [0.0,  0.00],
+              D: [0.0, -0.11],
+              S: [0.0, -0.22],
+              M: [-0.14, -0.11] // Tilted laterally into right-hand Tiptronic (+/-) manual slot!
             };
-            const [tiltZ, tiltX] = gMap[this.sim.gear] || [0, 0];
+            const [tiltZ, tiltX] = autoGateMap[this.sim.gear] || [0, 0];
             H.cabinGearShifter.rotation.z += (tiltZ - H.cabinGearShifter.rotation.z) * Math.min(1, clampedDt * 14);
             H.cabinGearShifter.rotation.x += (tiltX - H.cabinGearShifter.rotation.x) * Math.min(1, clampedDt * 14);
           }
@@ -10154,34 +11798,64 @@
           }
         });
 
-        // 6-Speed Gearbox Selector (R, N, 1..6)
-        document.querySelectorAll('#gear-selector .gear-btn').forEach((gBtn) => {
+        // Automatic Multitronic 0AW / DSG6 Gearbox Selector (P, R, N, D, S) + Sequential Tiptronic (- / +)
+        document.querySelectorAll('#gear-selector .gear-btn[data-gear]').forEach((gBtn) => {
           gBtn.addEventListener('click', () => {
             const g = gBtn.dataset.gear;
             this.engine.sim.gear = g;
-            if (g !== 'N' && !this.engine.sim.engineRunning) {
+            if (g !== 'N' && g !== 'P' && !this.engine.sim.engineRunning) {
               this.engine.audio.resumeIfNeeded();
               this.engine.sim.engineRunning = true;
             }
             this.syncSimButtons();
-            showToast(
-              g === 'N'
-                ? 'Boîte de vitesses au Point Mort (N)'
-                : g === 'R'
-                ? 'Marche Arrière (R) engagée — Entraînement différentiel & roues inversé'
-                : `${g}e rapport engagé — Synchroniseur verrouillé et transmission aux roues active`
-            );
+            const msgs = {
+              P: 'Position Parking (P) : Cliquet mécanique de blocage engagé sur l\'arbre secondaire',
+              R: 'Marche Arrière hydraulique (R) engagée — Inversion train planétaire active',
+              N: 'Point Mort (N) : Embrayage multidisque humide ouvert',
+              D: 'Mode Drive Automatique (D) : Variation continue Multitronic / Passage auto des rapports selon régime & vitesse',
+              S: 'Programme Sport Dynamique (S) : Loi de passage haute performance & frein moteur actif'
+            };
+            showToast(msgs[g] || `Sélecteur automatique : ${g}`);
           });
         });
 
-        // 4-Stroke Cylinder Combustion & Gearbox Cutaway Mode
+        document.getElementById('btn-gear-minus').addEventListener('click', () => {
+          this.engine.shiftTiptronic(-1);
+          this.syncSimButtons();
+          showToast(`Séquentiel Tiptronic : Rapport M${this.engine.sim.manualStep} engagé`);
+        });
+        document.getElementById('btn-gear-plus').addEventListener('click', () => {
+          this.engine.shiftTiptronic(1);
+          this.syncSimButtons();
+          showToast(`Séquentiel Tiptronic : Rapport M${this.engine.sim.manualStep} engagé`);
+        });
+
+        // 4-Stroke Cylinder Combustion & Multitronic Variator Cutaway Mode
         document.getElementById('btn-sim-cutaway').addEventListener('click', () => {
           this.engine.toggleCutaway();
           showToast(
             this.engine.sim.cutawayOn
-              ? 'Coupe transversale activée : visualisation cycle 4-temps (admission, compression, spray/combustion, échappement) & boîte 6V'
+              ? 'Coupe transversale activée : visualisation cycle 4-temps & variateur automatique Multitronic 0AW'
               : 'Coupe transversale désactivée'
           );
+        });
+
+        // Real-Time 3D Chemical & Thermodynamic Reactions Mode + Active DPF 620°C Regeneration
+        document.getElementById('btn-sim-chemistry').addEventListener('click', () => {
+          this.engine.toggleChemistry();
+          showToast(
+            this.engine.sim.chemistryOn
+              ? 'Laboratoire Chimique 3D actif : Combustion C₁₂H₂₃, NOx/EGR, Catalyseur Pt/Pd, Suies FAP, Redox Batterie & R134a'
+              : 'Visualisation des réactions chimiques 3D masquée'
+          );
+        });
+        document.getElementById('btn-chem-close').addEventListener('click', () => {
+          this.engine.toggleChemistry(false);
+        });
+        document.getElementById('btn-chem-regen-dpf').addEventListener('click', () => {
+          this.engine.chemistry.triggerDpfRegeneration(this.engine);
+          this.syncSimButtons();
+          showToast('🔥 Post-injection active EDC17 : Montée du FAP SiC à 625°C — Oxydation des suies (C + O₂ → CO₂) en cours !');
         });
 
         // AC ON/OFF
@@ -10190,7 +11864,7 @@
           this.syncSimButtons();
           showToast(
             this.engine.sim.acOn
-              ? 'Climatisation R134a embrayée : flux Haute Pression (rouge) & Basse Pression (bleu) actifs'
+              ? 'Climatisation R134a embrayée : changement de phase endothermique (+4°C) / exothermique (58°C) actif'
               : 'Compresseur de climatisation débrayé'
           );
         });
@@ -10243,11 +11917,16 @@
         btnStart.classList.toggle('running', s.engineRunning);
         document.getElementById('engine-btn-label').textContent = s.engineRunning ? 'STOP ENGINE' : 'START ENGINE';
 
-        document.querySelectorAll('#gear-selector .gear-btn').forEach((b) => {
+        document.querySelectorAll('#gear-selector .gear-btn[data-gear]').forEach((b) => {
           b.classList.toggle('active', b.dataset.gear === s.gear);
         });
+        document.getElementById('btn-gear-minus').classList.toggle('active', s.gear === 'M');
+        document.getElementById('btn-gear-plus').classList.toggle('active', s.gear === 'M');
+        const gearReadoutEl = document.getElementById('gear-live-readout');
+        if (gearReadoutEl) gearReadoutEl.textContent = s.gearReadout || s.gear;
 
         document.getElementById('btn-sim-cutaway').classList.toggle('active', s.cutawayOn);
+        document.getElementById('btn-sim-chemistry').classList.toggle('active', s.chemistryOn);
 
         const btnAc = document.getElementById('btn-sim-ac');
         btnAc.classList.toggle('active', s.acOn);
@@ -10409,6 +12088,8 @@
         document.getElementById('val-rpm').textContent = `${rpm} tr/min`;
         document.getElementById('fps-counter').textContent = String(fps);
         document.getElementById('tele-speed').textContent = `${speedKmh} km/h`;
+        const liveGearPill = document.getElementById('gear-live-readout');
+        if (liveGearPill) liveGearPill.textContent = s.gearReadout || s.gear;
 
         let absBoostNum = 1.00;
         let railBar = 0;
@@ -10476,7 +12157,8 @@
           elVcdsDpf.classList.toggle('warn', faultEffects.has('clogged_dpf'));
         }
         if (elVcdsGear) {
-          elVcdsGear.textContent = `${s.gear} • ${speedKmh} km/h`;
+          const shortGear = (s.gearReadout || s.gear).split('•')[0].trim();
+          elVcdsGear.textContent = `${shortGear} • ${speedKmh} km/h`;
         }
         if (elVcdsStatus) {
           const faultCount = s.activeFaults.size;

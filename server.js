@@ -25,7 +25,7 @@ const MIME_TYPES = {
   '.md': 'text/markdown; charset=utf-8'
 };
 
-const COMPRESSIBLE = new Set(['.html', '.json', '.js', '.mjs', '.css', '.svg', '.gltf', '.md']);
+const COMPRESSIBLE = new Set(['.html', '.json', '.js', '.mjs', '.css', '.svg', '.gltf', '.glb', '.md']);
 
 const server = http.createServer((req, res) => {
   const reqUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
