@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f1115'/%3E%3Ccircle cx='22' cy='32' r='11' fill='none' stroke='%2300d2ff' stroke-width='4'/%3E%3Ccircle cx='42' cy='32' r='11' fill='none' stroke='%2300d2ff' stroke-width='4'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 
   <script type="importmap">
   {
@@ -2488,98 +2488,210 @@
         return geo;
       }
 
-      /** Machined TDI Piston (Ø83mm bore = r 0.0415m) with omega bowl & 3 compression/oil rings */
+      /** High-DPI procedural metallic roller & LuK rocker-pin chain texture */
+      createChainTexture() {
+        const cv = document.createElement('canvas');
+        cv.width = 256;
+        cv.height = 64;
+        const cx = cv.getContext('2d');
+        cx.fillStyle = '#333b48';
+        cx.fillRect(0, 0, 256, 64);
+        for (let x = 0; x < 256; x += 32) {
+          // Outer & inner hardened link plates
+          cx.fillStyle = '#9aa6ba';
+          cx.fillRect(x + 2, 4, 28, 11);
+          cx.fillRect(x + 2, 49, 28, 11);
+          cx.fillStyle = '#7b879c';
+          cx.fillRect(x + 4, 17, 24, 9);
+          cx.fillRect(x + 4, 38, 24, 9);
+          // Transverse LuK rocker-pin / hardened roller pin
+          cx.fillStyle = '#e2e8f0';
+          cx.fillRect(x + 12, 6, 8, 52);
+          cx.fillStyle = '#0f172a';
+          cx.fillRect(x + 30, 0, 2, 64);
+        }
+        const tex = new THREE.CanvasTexture(cv);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      /** 45-degree plateau cross-hatch honing texture for Ø83.0 mm CGI cylinder liners */
+      createHonedLinerTexture() {
+        if (this._honedTex) return this._honedTex;
+        const cv = document.createElement('canvas');
+        cv.width = 128;
+        cv.height = 128;
+        const cx = cv.getContext('2d');
+        cx.fillStyle = '#9aa5b5';
+        cx.fillRect(0, 0, 128, 128);
+        cx.strokeStyle = 'rgba(45, 55, 72, 0.38)';
+        cx.lineWidth = 1.1;
+        for (let i = -128; i < 256; i += 8) {
+          cx.beginPath();
+          cx.moveTo(i, 0);
+          cx.lineTo(i + 128, 128);
+          cx.stroke();
+          cx.beginPath();
+          cx.moveTo(i + 128, 0);
+          cx.lineTo(i, 128);
+          cx.stroke();
+        }
+        const tex = new THREE.CanvasTexture(cv);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(4, 2);
+        this._honedTex = tex;
+        return tex;
+      }
+
+      /** Micron-Precision Mahle TDI Piston (Ø83.0 mm bore = r 0.0415 m) with re-entrant Omega bowl, 4 DOHC valve pockets, graphite skirt pads, 3 distinct rings & circlipped wrist pin */
       createPistonAssembly(radius = 0.041, height = 0.068) {
         const grp = new THREE.Group();
         const hh = height / 2;
-        // Lathed crown with recessed TDI omega combustion bowl + 3 ring grooves
+        // Lathed AlSi12CuNiMg crown with true re-entrant TDI Omega combustion bowl & 3 precision ring lands
         const pts = [
-          new THREE.Vector2(0, hh - 0.012),
-          new THREE.Vector2(radius * 0.22, hh - 0.005), // central pip of TDI omega bowl
-          new THREE.Vector2(radius * 0.56, hh - 0.015), // deep omega bowl
-          new THREE.Vector2(radius * 0.68, hh),
-          new THREE.Vector2(radius - 0.0015, hh),
-          new THREE.Vector2(radius, hh - 0.004),
-          // Ring groove 1
-          new THREE.Vector2(radius, hh - 0.008),
-          new THREE.Vector2(radius - 0.0032, hh - 0.008),
-          new THREE.Vector2(radius - 0.0032, hh - 0.0105),
-          new THREE.Vector2(radius, hh - 0.0105),
-          // Ring groove 2
-          new THREE.Vector2(radius, hh - 0.015),
-          new THREE.Vector2(radius - 0.0032, hh - 0.015),
-          new THREE.Vector2(radius - 0.0032, hh - 0.0175),
-          new THREE.Vector2(radius, hh - 0.0175),
-          // Oil scraper groove 3
-          new THREE.Vector2(radius, hh - 0.022),
-          new THREE.Vector2(radius - 0.0035, hh - 0.022),
-          new THREE.Vector2(radius - 0.0035, hh - 0.025),
-          new THREE.Vector2(radius, hh - 0.025),
-          // Skirt
-          new THREE.Vector2(radius, -hh),
-          new THREE.Vector2(radius - 0.005, -hh),
-          new THREE.Vector2(radius - 0.006, hh - 0.026),
-          new THREE.Vector2(0, hh - 0.026)
+          new THREE.Vector2(0, hh - 0.0045),                  // central Omega pip apex
+          new THREE.Vector2(radius * 0.16, hh - 0.0062),
+          new THREE.Vector2(radius * 0.42, hh - 0.0168),      // deep toroidal bowl floor
+          new THREE.Vector2(radius * 0.62, hh - 0.0125),      // re-entrant Omega lip undercut
+          new THREE.Vector2(radius * 0.56, hh - 0.0015),      // bowl throat rim
+          new THREE.Vector2(radius - 0.0016, hh),             // firedeck squish crown
+          new THREE.Vector2(radius, hh - 0.0038),             // top fire-land
+          // 1st Keystone Top Compression Ring Groove (1.75 mm)
+          new THREE.Vector2(radius, hh - 0.0078),
+          new THREE.Vector2(radius - 0.0036, hh - 0.0080),
+          new THREE.Vector2(radius - 0.0036, hh - 0.0102),
+          new THREE.Vector2(radius, hh - 0.0104),
+          // 2nd Napier Taper-Faced Scraper Ring Groove (2.0 mm)
+          new THREE.Vector2(radius, hh - 0.0148),
+          new THREE.Vector2(radius - 0.0036, hh - 0.0148),
+          new THREE.Vector2(radius - 0.0036, hh - 0.0172),
+          new THREE.Vector2(radius, hh - 0.0172),
+          // 3rd Bevelled Twin-Land Oil Control Ring Groove (3.0 mm) with oil drainback bevel
+          new THREE.Vector2(radius, hh - 0.0216),
+          new THREE.Vector2(radius - 0.0040, hh - 0.0216),
+          new THREE.Vector2(radius - 0.0040, hh - 0.0248),
+          new THREE.Vector2(radius - 0.0008, hh - 0.0258),
+          // Asymmetric box-type piston skirt
+          new THREE.Vector2(radius, -hh + 0.002),
+          new THREE.Vector2(radius - 0.0022, -hh),
+          new THREE.Vector2(radius - 0.0055, -hh),
+          new THREE.Vector2(radius - 0.0068, hh - 0.0265),
+          new THREE.Vector2(0, hh - 0.0265)
         ];
-        const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 28), this.materials.castAluminum);
+        const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 36), this.materials.castAluminum);
         body.castShadow = true;
         grp.add(body);
 
-        // 3 Piston Rings
-        for (const ry of [hh - 0.0092, hh - 0.0162, hh - 0.0235]) {
-          const ring = new THREE.Mesh(
-            new THREE.TorusGeometry(radius - 0.0005, 0.0012, 8, 28, Math.PI * 1.94),
-            this.materials.machinedSteel
-          );
-          ring.rotation.x = Math.PI / 2;
-          ring.position.y = ry;
-          grp.add(ring);
+        // 4 Machined DOHC Valve Relief Pockets on Crown Squish Band (2 intake + 2 exhaust)
+        const pocketGeo = new THREE.CylinderGeometry(radius * 0.24, radius * 0.23, 0.0022, 18);
+        for (const [vx, vz] of [[-0.44, -0.44], [0.44, -0.44], [-0.46, 0.46], [0.46, 0.46]]) {
+          const vp = new THREE.Mesh(pocketGeo, this.materials.darkAluminum);
+          vp.position.set(vx * radius, hh - 0.0007, vz * radius);
+          grp.add(vp);
         }
 
-        // Wrist pin (axe de piston) along Z
+        // Low-Friction Grafal® Graphite-Coated Skirt Pads on Major/Minor Thrust Faces (±X)
+        const padArc = Math.PI * 0.44;
+        for (const sx of [-1, 1]) {
+          const skirtPad = new THREE.Mesh(
+            new THREE.CylinderGeometry(radius + 0.00025, radius + 0.00025, height * 0.48, 20, 1, true, (sx > 0 ? 0 : Math.PI) - padArc / 2 + Math.PI / 2, padArc),
+            this.materials.blackComposite
+          );
+          skirtPad.position.y = -hh * 0.34;
+          grp.add(skirtPad);
+        }
+
+        // Ring 1 (Chrome-ceramic PVD top ring), Ring 2 (Phosphate dark scraper), Ring 3 (Twin-rail + bronze expander)
+        const r1 = new THREE.Mesh(
+          new THREE.TorusGeometry(radius - 0.0003, 0.00115, 8, 36, Math.PI * 1.96),
+          this.materials.audiChrome
+        );
+        r1.rotation.x = Math.PI / 2;
+        r1.position.y = hh - 0.0091;
+        grp.add(r1);
+
+        const r2 = new THREE.Mesh(
+          new THREE.TorusGeometry(radius - 0.0003, 0.0012, 8, 36, Math.PI * 1.96),
+          this.materials.forgedSteel
+        );
+        r2.rotation.x = Math.PI / 2;
+        r2.rotation.z = Math.PI * 0.66; // staggered ring end-gaps (120° apart as per VAG ELSA workshop manual!)
+        r2.position.y = hh - 0.0160;
+        grp.add(r2);
+
+        for (const dy of [-0.0009, 0.0009]) {
+          const rail = new THREE.Mesh(
+            new THREE.TorusGeometry(radius - 0.0003, 0.00055, 6, 36, Math.PI * 1.96),
+            this.materials.machinedSteel
+          );
+          rail.rotation.x = Math.PI / 2;
+          rail.rotation.z = Math.PI * 1.33;
+          rail.position.y = hh - 0.0232 + dy;
+          grp.add(rail);
+        }
+        const expander = new THREE.Mesh(
+          new THREE.TorusGeometry(radius - 0.0011, 0.00075, 6, 32),
+          this.materials.goldAnodized
+        );
+        expander.rotation.x = Math.PI / 2;
+        expander.position.y = hh - 0.0232;
+        grp.add(expander);
+
+        // Internal Forged Pin Bosses + Floating Case-Hardened Ø28 mm Wrist Pin + Twin Snap-Ring Circlips
+        const pinLen = radius * 1.74;
         const pin = new THREE.Mesh(
-          this.createChamferCylinder(0.012, 0.012, radius * 1.72, 0.0015, 18, 0.006),
+          this.createChamferCylinder(0.0135, 0.0135, pinLen, 0.0015, 22, 0.0072),
           this.materials.machinedSteel
         );
         pin.rotation.x = Math.PI / 2;
         pin.position.y = -0.006;
         grp.add(pin);
 
+        for (const sz of [-1, 1]) {
+          const circlip = new THREE.Mesh(
+            new THREE.TorusGeometry(0.0132, 0.0008, 6, 20, Math.PI * 1.75),
+            this.materials.goldAnodized
+          );
+          circlip.position.set(0, -0.006, sz * (pinLen * 0.5 + 0.001));
+          grp.add(circlip);
+        }
+
         return grp;
       }
 
-      /** Forged I-Beam Connecting Rod (origin at big-end crankpin center, small-end at +Y = length) */
+      /** Fracture-Split Forged C70 I-Beam Connecting Rod with recessed web pockets, tri-metal sputter bearing shells, bronze small-end bushing & 12-point M9×1 stretch bolts */
       createConnectingRodAssembly(length = 0.148, bigR = 0.027, smallR = 0.014, depth = 0.019) {
         const grp = new THREE.Group();
         const shape = new THREE.Shape();
-        const bigOuter = bigR + 0.010;
-        const smallOuter = smallR + 0.007;
+        const bigOuter = bigR + 0.0105;
+        const smallOuter = smallR + 0.0072;
 
-        // Outer silhouette from big end around to small end
-        const segs = 18;
+        // Outer silhouette from big-end cap around to stepped trapezoidal small-end
+        const segs = 22;
         for (let i = 0; i <= segs; i++) {
-          const a = Math.PI + (i / segs) * Math.PI; // bottom semicircle of big end
+          const a = Math.PI + (i / segs) * Math.PI;
           const x = Math.cos(a) * bigOuter;
           const y = Math.sin(a) * bigOuter;
           if (i === 0) shape.moveTo(x, y);
           else shape.lineTo(x, y);
         }
-        shape.lineTo(bigOuter * 0.42, bigOuter * 0.85);
-        shape.lineTo(smallOuter * 0.56, length - smallOuter * 0.7);
+        shape.lineTo(bigOuter * 0.43, bigOuter * 0.86);
+        shape.lineTo(smallOuter * 0.58, length - smallOuter * 0.72);
         for (let i = 0; i <= segs; i++) {
-          const a = 0 + (i / segs) * Math.PI; // top semicircle of small end
+          const a = (i / segs) * Math.PI;
           shape.lineTo(Math.cos(a) * smallOuter, length + Math.sin(a) * smallOuter);
         }
-        shape.lineTo(-smallOuter * 0.56, length - smallOuter * 0.7);
-        shape.lineTo(-bigOuter * 0.42, bigOuter * 0.85);
+        shape.lineTo(-smallOuter * 0.58, length - smallOuter * 0.72);
+        shape.lineTo(-bigOuter * 0.43, bigOuter * 0.86);
         shape.closePath();
 
-        // Big-end bore
         const holeBig = new THREE.Path();
         holeBig.absarc(0, 0, bigR, 0, Math.PI * 2, true);
         shape.holes.push(holeBig);
 
-        // Small-end bore
         const holeSmall = new THREE.Path();
         holeSmall.absarc(0, length, smallR, 0, Math.PI * 2, true);
         shape.holes.push(holeSmall);
@@ -2596,14 +2708,57 @@
         rodMesh.castShadow = true;
         grp.add(rodMesh);
 
-        // Big-end bolt shoulders (fracture-split cap)
-        for (const sx of [-1, 1]) {
-          const boss = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.0045, 0.0045, 0.028, 10),
-            this.materials.machinedSteel
+        // Recessed I-Beam Forged Web Channels on Front & Back (+Z / -Z) + Internal Oil Rifle-Drilling Rib
+        const webLen = length - bigOuter - smallOuter + 0.006;
+        const webY = (bigOuter + length - smallOuter) * 0.5;
+        for (const sz of [-1, 1]) {
+          const pocket = new THREE.Mesh(
+            new THREE.BoxGeometry(smallOuter * 0.58, webLen, 0.0024),
+            this.materials.darkAluminum
           );
-          boss.position.set(sx * (bigR + 0.006), -0.003, 0);
+          pocket.position.set(0, webY, sz * (depth * 0.5 + 0.0006));
+          grp.add(pocket);
+        }
+
+        // Sputtered Tri-Metal Big-End Bearing Shells (coussinets trimétal) & Bronze Small-End Bushing (bague bronze)
+        const bigShell = new THREE.Mesh(
+          this.createChamferCylinder(bigR + 0.0014, bigR + 0.0014, depth + 0.003, 0.0006, 28, bigR - 0.0004),
+          this.materials.machinedSteel
+        );
+        bigShell.rotation.x = Math.PI / 2;
+        grp.add(bigShell);
+
+        const smallBush = new THREE.Mesh(
+          this.createChamferCylinder(smallR + 0.0014, smallR + 0.0014, depth + 0.003, 0.0006, 22, smallR - 0.0004),
+          this.materials.goldAnodized
+        );
+        smallBush.rotation.x = Math.PI / 2;
+        smallBush.position.y = length;
+        grp.add(smallBush);
+
+        // Fracture-Split Cap Parting Line & 2 × M9×1 12-Point Conrod Stretch Bolts
+        for (const sx of [-1, 1]) {
+          const bossX = sx * (bigR + 0.0062);
+          const boss = new THREE.Mesh(
+            this.createChamferCylinder(0.0052, 0.0052, 0.032, 0.001, 14),
+            this.materials.forgedSteel
+          );
+          boss.position.set(bossX, -0.002, 0);
           grp.add(boss);
+
+          const boltHead = new THREE.Mesh(
+            this.createChamferCylinder(0.0044, 0.0048, 0.007, 0.0008, 12),
+            this.materials.zincBolt
+          );
+          boltHead.position.set(bossX, -0.020, 0);
+          grp.add(boltHead);
+
+          const fractureLine = new THREE.Mesh(
+            new THREE.BoxGeometry(0.011, 0.0008, depth + 0.004),
+            this.materials.blackComposite
+          );
+          fractureLine.position.set(bossX, 0, 0);
+          grp.add(fractureLine);
         }
         return grp;
       }
@@ -2671,30 +2826,79 @@
         return grp;
       }
 
-      /** Ventilated & Cross-Slotted Brake Disc (320mm AV / 300mm AR) along X axle */
+      /** Micron-Precision Ventilated, Slotted & Cross-Drilled GG-25HC Brake Disc (320×30 mm AV / 300×12 mm AR) */
       createBrakeDiscAssembly(diameter = 0.32, thickness = 0.03, ventilated = true) {
         const grp = new THREE.Group();
         const outerR = diameter / 2;
-        const innerR = outerR * 0.54;
-        const hatR = outerR * 0.48;
+        const innerR = outerR * 0.53;
+        const hatR = outerR * 0.49;
+
+        // Procedural brushed circular rotor friction track + sweeping degassing slots & cross-drilled cooling holes!
+        if (!this._rotorFaceMat) {
+          const cv = document.createElement('canvas');
+          cv.width = 256;
+          cv.height = 256;
+          const cx = cv.getContext('2d');
+          cx.fillStyle = '#b6c0ce';
+          cx.fillRect(0, 0, 256, 256);
+          for (let r = 68; r < 126; r += 2) {
+            cx.strokeStyle = r % 4 === 0 ? 'rgba(148,163,184,0.45)' : 'rgba(226,232,240,0.35)';
+            cx.lineWidth = 1;
+            cx.beginPath();
+            cx.arc(128, 128, r, 0, Math.PI * 2);
+            cx.stroke();
+          }
+          // 10 sweeping degassing slots + 30 cross-drilled holes
+          cx.strokeStyle = '#1e2430';
+          cx.lineWidth = 3.2;
+          for (let s = 0; s < 10; s++) {
+            const a0 = (s / 10) * Math.PI * 2;
+            cx.beginPath();
+            cx.moveTo(128 + Math.cos(a0) * 74, 128 + Math.sin(a0) * 74);
+            cx.quadraticCurveTo(
+              128 + Math.cos(a0 + 0.16) * 98,
+              128 + Math.sin(a0 + 0.16) * 98,
+              128 + Math.cos(a0 + 0.28) * 121,
+              128 + Math.sin(a0 + 0.28) * 121
+            );
+            cx.stroke();
+            for (let h = 0; h < 3; h++) {
+              const ha = a0 + 0.34 + h * 0.08;
+              const hr = 80 + h * 17;
+              cx.fillStyle = '#151922';
+              cx.beginPath();
+              cx.arc(128 + Math.cos(ha) * hr, 128 + Math.sin(ha) * hr, 2.8, 0, Math.PI * 2);
+              cx.fill();
+            }
+          }
+          const rTex = new THREE.CanvasTexture(cv);
+          rTex.colorSpace = THREE.SRGBColorSpace;
+          this._rotorFaceMat = new THREE.MeshStandardMaterial({
+            map: rTex,
+            bumpMap: rTex,
+            bumpScale: 0.0025,
+            metalness: 0.88,
+            roughness: 0.26
+          });
+        }
 
         if (ventilated) {
-          const cheekT = thickness * 0.32;
-          const gap = thickness * 0.36;
+          const cheekT = thickness * 0.31;
+          const gap = thickness * 0.38;
           for (const sx of [-1, 1]) {
             const cheek = new THREE.Mesh(
-              this.createChamferCylinder(outerR, outerR, cheekT, 0.001, 36, innerR),
-              this.materials.machinedSteel
+              this.createChamferCylinder(outerR, outerR, cheekT, 0.001, 48, innerR),
+              this._rotorFaceMat
             );
             cheek.rotation.z = Math.PI / 2;
             cheek.position.x = sx * ((gap + cheekT) / 2);
             grp.add(cheek);
           }
-          // Radial cooling vanes between cheeks
-          const vaneGeo = new THREE.BoxGeometry(gap, 0.004, outerR - innerR - 0.006);
-          for (let v = 0; v < 18; v++) {
-            const a = (v / 18) * Math.PI * 2;
-            const vane = new THREE.Mesh(vaneGeo, this.materials.darkAluminum);
+          // 36 Precision Radial Internal Cooling Pillars / Vanes visible between cheeks
+          const vaneGeo = new THREE.BoxGeometry(gap, 0.0034, outerR - innerR - 0.004);
+          for (let v = 0; v < 36; v++) {
+            const a = (v / 36) * Math.PI * 2;
+            const vane = new THREE.Mesh(vaneGeo, this.materials.cgiIron);
             const mid = (outerR + innerR) / 2;
             vane.position.set(0, Math.sin(a) * mid, Math.cos(a) * mid);
             vane.rotation.x = -a;
@@ -2702,78 +2906,163 @@
           }
         } else {
           const solid = new THREE.Mesh(
-            this.createChamferCylinder(outerR, outerR, thickness, 0.001, 36, innerR),
-            this.materials.machinedSteel
+            this.createChamferCylinder(outerR, outerR, thickness, 0.001, 48, innerR),
+            this._rotorFaceMat
           );
           solid.rotation.z = Math.PI / 2;
           grp.add(solid);
         }
 
-        // Center mounting bell hat
+        // Anti-corrosion Geomet®-coated Center Mounting Bell Hat with thermal undercut groove & Ø66.5 mm MLB hub pilot
         const hat = new THREE.Mesh(
-          this.createChamferCylinder(hatR + 0.012, hatR, 0.042, 0.003, 28, 0.034),
+          this.createChamferCylinder(hatR + 0.010, hatR, 0.044, 0.003, 36, 0.03325),
           this.materials.darkAluminum
         );
         hat.rotation.z = Math.PI / 2;
         hat.position.x = 0.014;
         grp.add(hat);
 
+        const hubLip = new THREE.Mesh(
+          this.createChamferCylinder(0.036, 0.036, 0.016, 0.0015, 28, 0.03325),
+          this.materials.machinedSteel
+        );
+        hubLip.rotation.z = Math.PI / 2;
+        hubLip.position.x = 0.040;
+        grp.add(hubLip);
+
+        // 5×112 mm Lug Bolt Holes + Countersunk Torx T30 Rotor Retaining Screw
+        const lugHoleGeo = new THREE.CylinderGeometry(0.0076, 0.0076, 0.012, 12);
+        lugHoleGeo.rotateZ(Math.PI / 2);
+        for (let b = 0; b < 5; b++) {
+          const ba = (b / 5) * Math.PI * 2 + Math.PI / 5;
+          const lh = new THREE.Mesh(lugHoleGeo, this.materials.blackComposite);
+          lh.position.set(0.034, Math.sin(ba) * 0.056, Math.cos(ba) * 0.056);
+          grp.add(lh);
+        }
+        const t30Screw = new THREE.Mesh(
+          this.createChamferCylinder(0.005, 0.003, 0.006, 0.0005, 12),
+          this.materials.zincBolt
+        );
+        t30Screw.rotation.z = Math.PI / 2;
+        t30Screw.position.set(0.0365, 0.048, 0);
+        grp.add(t30Screw);
+
         return grp;
       }
 
-      /** Floating Brake Caliper with piston housing & bridge */
+      /** Micron-Precision TRW Floating Brake Caliper (Ø57 mm chromed piston, Ferodo pads, anti-rattle wire spring, M10×1 bleeder & rear EPB servo) */
       createBrakeCaliperAssembly(discRadius = 0.16, sideSign = 1, isRearEPB = false) {
         const grp = new THREE.Group();
-        // Curved caliper bridge straddling top-rear of disc
         const shape = new THREE.Shape();
-        const rIn = discRadius - 0.048;
-        const rOut = discRadius + 0.024;
-        const aStart = -0.44;
-        const aEnd = 0.44;
-        for (let i = 0; i <= 12; i++) {
-          const a = aStart + (i / 12) * (aEnd - aStart);
-          const x = Math.cos(a) * rOut;
-          const y = Math.sin(a) * rOut;
+        const rIn = discRadius - 0.052;
+        const rOut = discRadius + 0.025;
+        const aStart = -0.46;
+        const aEnd = 0.46;
+        for (let i = 0; i <= 16; i++) {
+          const a = aStart + (i / 16) * (aEnd - aStart);
+          const rBump = rOut + (i >= 5 && i <= 11 ? 0.004 : 0);
+          const x = Math.cos(a) * rBump;
+          const y = Math.sin(a) * rBump;
           if (i === 0) shape.moveTo(x, y);
           else shape.lineTo(x, y);
         }
-        for (let i = 12; i >= 0; i--) {
-          const a = aStart + (i / 12) * (aEnd - aStart);
+        for (let i = 16; i >= 0; i--) {
+          const a = aStart + (i / 16) * (aEnd - aStart);
           shape.lineTo(Math.cos(a) * rIn, Math.sin(a) * rIn);
         }
         shape.closePath();
 
+        // Central cooling inspection window cut in caliper bridge!
+        const winHole = new THREE.Path();
+        winHole.absellipse(discRadius + 0.004, 0, 0.011, 0.028, 0, Math.PI * 2, true, 0);
+        shape.holes.push(winHole);
+
         const bridgeGeo = new THREE.ExtrudeGeometry(shape, {
-          depth: 0.078,
+          depth: 0.082,
           bevelEnabled: true,
           bevelThickness: 0.005,
           bevelSize: 0.004,
           bevelSegments: 2
         });
-        bridgeGeo.translate(0, 0, -0.039);
+        bridgeGeo.translate(0, 0, -0.041);
         const bridge = new THREE.Mesh(bridgeGeo, this.materials.caliperPaint);
-        // Orient bridge in YZ plane with depth along X
         bridge.rotation.y = Math.PI / 2;
         bridge.rotation.x = -0.35;
         grp.add(bridge);
 
-        // Hydraulic cylinder boss
+        const cy = Math.sin(0.35) * (discRadius - 0.014);
+        const cz = -Math.cos(0.35) * (discRadius - 0.014);
+
+        // Inner & Outer Ferodo Brake Pads (steel backing plate + chamfered dark friction lining visible through bridge window!)
+        for (const px of [-0.021, 0.021]) {
+          const padBack = new THREE.Mesh(new THREE.BoxGeometry(0.005, 0.056, 0.118), this.materials.forgedSteel);
+          padBack.position.set(px, cy, cz);
+          padBack.rotation.x = -0.35;
+          grp.add(padBack);
+
+          const padLining = new THREE.Mesh(new THREE.BoxGeometry(0.011, 0.048, 0.106), this.materials.blackComposite);
+          padLining.position.set(px * 0.62, cy, cz);
+          padLining.rotation.x = -0.35;
+          grp.add(padLining);
+        }
+
+        // Ø57 mm Chromed Hydraulic Piston + Ribbed Cylinder Boss + Twin Guide-Pin Boots
         const cyl = new THREE.Mesh(
-          this.createChamferCylinder(0.031, 0.031, 0.052, 0.004, 18),
+          this.createChamferCylinder(0.0315, 0.0315, 0.054, 0.004, 22),
           this.materials.caliperPaint
         );
         cyl.rotation.z = Math.PI / 2;
-        cyl.position.set(-sideSign * 0.025, Math.sin(0.35) * (discRadius - 0.01), -Math.cos(0.35) * (discRadius - 0.01));
+        cyl.position.set(-sideSign * 0.028, cy, cz);
         grp.add(cyl);
 
-        // Rear Audi Electromechanical Parking Brake (EPB) servo motor
-        if (isRearEPB) {
-          const epb = new THREE.Mesh(
-            this.createChamferCylinder(0.022, 0.022, 0.068, 0.003, 16),
+        const chromePiston = new THREE.Mesh(
+          this.createChamferCylinder(0.0285, 0.0285, 0.018, 0.001, 22, 0.022),
+          this.materials.audiChrome
+        );
+        chromePiston.rotation.z = Math.PI / 2;
+        chromePiston.position.set(-sideSign * 0.018, cy, cz);
+        grp.add(chromePiston);
+
+        for (const gs of [-0.052, 0.052]) {
+          const guidePin = new THREE.Mesh(
+            this.createChamferCylinder(0.0085, 0.0085, 0.068, 0.002, 12),
             this.materials.blackComposite
           );
-          epb.position.set(-sideSign * 0.042, Math.sin(0.35) * (discRadius - 0.02) + 0.03, -Math.cos(0.35) * (discRadius - 0.02));
+          guidePin.rotation.z = Math.PI / 2;
+          guidePin.position.set(-sideSign * 0.024, cy + gs * 0.35, cz + gs * 0.92);
+          grp.add(guidePin);
+        }
+
+        // Outer Stainless Anti-Rattle Retaining Wire Spring + M10×1 Brass Bleeder Nipple
+        const springPts = [
+          new THREE.Vector3(sideSign * 0.044, cy - 0.024, cz - 0.042),
+          new THREE.Vector3(sideSign * 0.047, cy + 0.006, cz),
+          new THREE.Vector3(sideSign * 0.044, cy + 0.028, cz + 0.042)
+        ];
+        grp.add(new THREE.Mesh(
+          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(springPts), 14, 0.0022, 8, false),
+          this.materials.audiChrome
+        ));
+
+        const bleeder = new THREE.Mesh(
+          this.createChamferCylinder(0.0042, 0.0052, 0.020, 0.001, 8),
+          this.materials.goldAnodized
+        );
+        bleeder.position.set(-sideSign * 0.032, cy + 0.038, cz + 0.018);
+        grp.add(bleeder);
+
+        // Rear Audi Electromechanical Parking Brake (EPB) Helical Belt-Drive Servo Actuator + 2-Pin Plug
+        if (isRearEPB) {
+          const epb = new THREE.Mesh(
+            this.createChamferCylinder(0.023, 0.023, 0.076, 0.004, 20),
+            this.materials.blackComposite
+          );
+          epb.position.set(-sideSign * 0.046, cy + 0.026, cz - 0.008);
           grp.add(epb);
+
+          const epbPlug = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.024, 0.022), this.materials.darkAluminum);
+          epbPlug.position.set(-sideSign * 0.048, cy + 0.068, cz - 0.008);
+          grp.add(epbPlug);
         }
 
         return grp;
@@ -3518,57 +3807,111 @@
           bankMesh.castShadow = true;
           bankPivot.add(bankMesh);
 
-          // Honed steel cylinder liners visible inside bores
+          // 45° Cross-hatch plateau-honed steel cylinder liners + brass under-piston oil-cooling jets!
+          const honedLinerMat = new THREE.MeshStandardMaterial({
+            map: cad.createHonedLinerTexture(),
+            bumpMap: cad.createHonedLinerTexture(),
+            bumpScale: 0.0008,
+            metalness: 0.88,
+            roughness: 0.24
+          });
           for (const cz of cylZOffsets[side]) {
             const liner = new THREE.Mesh(
-              cad.createChamferCylinder(0.0432, 0.0432, 0.146, 0.001, 28, 0.0415),
-              M.machinedSteel
+              cad.createChamferCylinder(0.0432, 0.0432, 0.146, 0.001, 36, 0.0415),
+              honedLinerMat
             );
             liner.position.set(0, 0.148, cz);
             bankPivot.add(liner);
+
+            // Brass Piston-Crown Oil Cooling Squirter Nozzle (Gicleur de refroidissement de fond de piston)
+            const oilJet = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.0018, 0.0028, 0.026, 8),
+              M.goldAnodized
+            );
+            oilJet.position.set(signX * 0.028, 0.072, cz + 0.014);
+            oilJet.rotation.z = -signX * 0.22;
+            bankPivot.add(oilJet);
           }
 
-          // External cast stiffening ribs on outer side of block
+          // Precision cylinder-head locating dowels on firedeck corners
+          for (const dz of [-0.185, 0.185]) {
+            const dowel = new THREE.Mesh(
+              cad.createChamferCylinder(0.0055, 0.0055, 0.010, 0.0008, 12, 0.0035),
+              M.machinedSteel
+            );
+            dowel.position.set(signX * 0.052, 0.223, dz);
+            bankPivot.add(dowel);
+          }
+
+          // External cast stiffening ribs & freeze-plug bosses on outer side of CGI block
           for (let r = -2; r <= 2; r++) {
             const rib = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.12, 0.014), M.cgiIron);
             rib.position.set(signX * 0.07, 0.14, r * 0.075);
             bankPivot.add(rib);
           }
+          for (const fz of [-0.11, 0.0, 0.11]) {
+            const freezePlug = new THREE.Mesh(
+              cad.createChamferCylinder(0.016, 0.016, 0.006, 0.001, 18),
+              M.goldAnodized
+            );
+            freezePlug.rotation.z = Math.PI / 2;
+            freezePlug.position.set(signX * 0.069, 0.145, fz);
+            bankPivot.add(freezePlug);
+          }
 
           blockGroup.add(bankPivot);
         }
 
+        // 4 Fracture-Split Cross-Bolted CGI Main Bearing Caps (Chapeaux de paliers principaux à 4 vis)
+        for (const capZ of [0.185, 0.062, -0.062, -0.185]) {
+          const capArch = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.046, 0.028), M.cgiIron);
+          capArch.position.set(0, -0.042, capZ);
+          blockGroup.add(capArch);
+          for (const bx of [-0.054, -0.034, 0.034, 0.054]) {
+            const capBolt = new THREE.Mesh(
+              cad.createChamferCylinder(0.0045, 0.0045, 0.014, 0.0008, 6),
+              M.zincBolt
+            );
+            capBolt.position.set(bx, -0.068, capZ);
+            blockGroup.add(capBolt);
+          }
+        }
+
         addPart(root, blockGroup, {
           id: 'v6_cgi_block',
-          name: 'Bloc-cylindres V6 90° 2.7 TDI (Fonte CGI)',
-          nameEn: 'V6 90 degree CGI cylinder block crankcase',
+          name: 'Bloc-cylindres V6 90° 2.7 TDI (Fonte CGI, Chemises pierrées 45°, 4 Paliers & 6 Gicleurs d\'huile)',
+          nameEn: 'V6 90 degree CGI cylinder block honed liners main bearing caps oil jets',
           oem: '059 103 011 JN',
           system: 'engine',
           subAssembly: 'Bas moteur & Embiellage',
-          material: 'Fonte à graphite vermiculaire GJV-450 (CGI)',
-          torque: 'Paliers principaux : 60 Nm + 90°',
-          role: 'Carter-cylindres V6 à 90° de 2698 cm³ (alésage 83,0 mm × course 83,1 mm) haute rigidité supportant jusqu\'à 180 bars de pression de combustion.',
+          material: 'Fonte à graphite vermiculaire GJV-450 (CGI) + chemises pierrées croisées',
+          torque: 'Paliers principaux (4 vis/chapeau) : 60 Nm + 90°',
+          role: 'Carter-cylindres V6 à 90° de 2698 cm³ (alésage 83,0 mm × course 83,1 mm) équipé de 4 chapeaux de paliers boulonnés et 6 gicleurs d\'huile refroidissant le dessous des pistons.',
           explodeVec: new THREE.Vector3(0, 0.0, 0.0)
         });
 
-        // Forged 4-Main-Bearing Crankshaft (Vilebrequin forgé)
+        // Forged 4-Main-Bearing Crankshaft (Vilebrequin forgé + Cible PMH 60-2 dents)
         const crankGroup = new THREE.Group();
         crankGroup.position.set(0, ENG_Y, ENG_Z);
         const crankRotor = new THREE.Group();
         crankGroup.add(crankRotor);
 
-        // Central main journals (4 main bearings at Z = +0.18, +0.06, -0.06, -0.18)
+        // Central main journals (4 main bearings at Z = +0.185, +0.062, -0.062, -0.185) with cross-drilled oil holes
         const mainJournalPositions = [0.185, 0.062, -0.062, -0.185];
         for (const mz of mainJournalPositions) {
           const mj = new THREE.Mesh(
-            cad.createChamferCylinder(0.032, 0.032, 0.028, 0.002, 24),
+            cad.createChamferCylinder(0.032, 0.032, 0.028, 0.002, 28),
             M.machinedSteel
           );
           mj.rotation.x = Math.PI / 2;
           mj.position.z = mz;
           crankRotor.add(mj);
+
+          const oilPort = new THREE.Mesh(new THREE.CylinderGeometry(0.0024, 0.0024, 0.066, 8), M.blackComposite);
+          oilPort.position.z = mz;
+          crankRotor.add(oilPort);
         }
-        // Front snout & rear flywheel flange
+        // Front snout & rear flywheel flange + 60-2 Tooth Ferromagnetic Crankshaft Trigger Wheel (G28)!
         const snout = new THREE.Mesh(cad.createChamferCylinder(0.022, 0.022, 0.08, 0.002, 20), M.machinedSteel);
         snout.rotation.x = Math.PI / 2;
         snout.position.z = 0.225;
@@ -3578,6 +3921,13 @@
         rearFlange.rotation.x = Math.PI / 2;
         rearFlange.position.z = -0.212;
         crankRotor.add(rearFlange);
+
+        const reluctor60_2 = new THREE.Mesh(
+          cad.createSprocketGeo(0.064, 0.045, 58, 0.0045, 0.0032),
+          M.machinedSteel
+        );
+        reluctor60_2.position.z = -0.198;
+        crankRotor.add(reluctor60_2);
 
         // 6 Split Crankpins + 6 Teardrop Forged Counterweights
         // Split-pin 90° V6 firing angles for even 120° firing intervals (1-4-3-6-2-5)
@@ -4588,34 +4938,77 @@
           );
           injGrp.rotation.z = -signX * BANK_ANGLE;
 
-          // Long slender nozzle + piezo body + electrical top connector + brass return nipple
-          const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0032, 0.075, 12), M.machinedSteel);
-          nozzle.position.y = -0.032;
+          // Micron-Precision Bosch CRI3.2 Piezo Injector: Sacless 7-hole tip, Ø15×1.5 mm copper fire washer, hex cap nut, M12 HP union, brass return tee & twin-prong clamp fork!
+          const sacTip = new THREE.Mesh(new THREE.CylinderGeometry(0.0018, 0.0011, 0.011, 12), M.machinedSteel);
+          sacTip.position.y = -0.072;
+          injGrp.add(sacTip);
+
+          const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.0044, 0.0035, 0.068, 16), M.machinedSteel);
+          nozzle.position.y = -0.034;
           injGrp.add(nozzle);
 
-          const piezoBody = new THREE.Mesh(cad.createChamferCylinder(0.0105, 0.009, 0.068, 0.002, 16), M.forgedSteel);
-          piezoBody.position.y = 0.025;
+          // Annealed Copper Fire-Seal Washer (Rondelle pare-feu cuivre Ø15×7.5×1.5 mm — WHT 000 884)
+          const copperWasher = new THREE.Mesh(
+            cad.createChamferCylinder(0.0076, 0.0076, 0.0022, 0.0004, 20, 0.0038),
+            M.copperCore
+          );
+          copperWasher.position.y = -0.064;
+          injGrp.add(copperWasher);
+
+          // 15 mm Hex Nozzle Retaining Cap Nut & Viton O-ring groove
+          const hexCapNut = new THREE.Mesh(cad.createChamferCylinder(0.0078, 0.0078, 0.016, 0.001, 6), M.forgedSteel);
+          hexCapNut.position.y = -0.006;
+          injGrp.add(hexCapNut);
+
+          const vitonSeal = new THREE.Mesh(new THREE.TorusGeometry(0.0086, 0.0011, 6, 18), M.rubberHose);
+          vitonSeal.rotation.x = Math.PI / 2;
+          vitonSeal.position.y = 0.006;
+          injGrp.add(vitonSeal);
+
+          const piezoBody = new THREE.Mesh(cad.createChamferCylinder(0.0105, 0.0092, 0.064, 0.002, 20), M.forgedSteel);
+          piezoBody.position.y = 0.028;
           injGrp.add(piezoBody);
 
-          const elecPlug = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.022, 0.020), M.blackComposite);
-          elecPlug.position.set(0, 0.064, 0.005);
+          // Angled M12×1.5 High-Pressure Inlet Stud + Hex Union Flare Nut + Brass Back-Leak Return Tee
+          const hpInletStud = new THREE.Mesh(cad.createChamferCylinder(0.0055, 0.0055, 0.022, 0.001, 6), M.zincBolt);
+          hpInletStud.position.set(-signX * 0.011, 0.048, 0);
+          hpInletStud.rotation.z = signX * 0.52;
+          injGrp.add(hpInletStud);
+
+          const returnTee = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.020, 10), M.goldAnodized);
+          returnTee.rotation.x = Math.PI / 2;
+          returnTee.position.set(0, 0.055, 0);
+          injGrp.add(returnTee);
+
+          // Waterproof 2-Pin Bosch Piezo Connector + Laser-Etched IMA Calibration Collar
+          const imaRing = new THREE.Mesh(cad.createChamferCylinder(0.011, 0.011, 0.006, 0.0005, 18), M.alloyRim);
+          imaRing.position.y = 0.058;
+          injGrp.add(imaRing);
+
+          const elecPlug = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.022, 0.022), M.blackComposite);
+          elecPlug.position.set(0, 0.069, 0.006);
           injGrp.add(elecPlug);
 
-          // Forged Hold-down Clamp Fork (Bride d'injecteur)
-          const clampFork = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.009, 0.018), M.forgedSteel);
-          clampFork.position.set(signX * 0.014, 0.022, 0);
-          injGrp.add(clampFork);
+          // Twin-Prong Forged Hold-down Clamp Fork (Bride fourche d'injecteur)
+          for (const fz of [-0.007, 0.007]) {
+            const prong = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.008, 0.0045), M.forgedSteel);
+            prong.position.set(signX * 0.008, 0.022, fz);
+            injGrp.add(prong);
+          }
+          const clampBridge = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.010, 0.019), M.forgedSteel);
+          clampBridge.position.set(signX * 0.022, 0.022, 0);
+          injGrp.add(clampBridge);
 
           const injRecord = addPart(root, injGrp, {
             id: `piezo_injector_${cs.num}`,
-            name: `Injecteur Piézoélectrique Bosch CRI3 #${cs.num} + Bride`,
-            nameEn: `Piezoelectric diesel fuel injector cylinder ${cs.num}`,
+            name: `Injecteur Piézoélectrique Bosch CRI3.2 #${cs.num} (Buse 7 trous, Joint Cuivre & Bride)`,
+            nameEn: `Piezoelectric diesel fuel injector CRI3 cylinder ${cs.num} copper seal`,
             oem: '059 130 277 BD',
             system: 'engine',
             subAssembly: 'Injection Common Rail Piezo',
-            material: 'Acier rapide HSS + actuateur cristal piézoélectrique',
-            torque: 'Vis de bride M6 : 6 Nm + 90°',
-            role: `Pulvérise jusqu'à 5 injections par cycle (pré-injections, principale, post-injection FAP) à travers 8 micro-trous en moins de 0,15 milliseconde.`,
+            material: 'Acier rapide HSS + cristal piézo 260 couches + joint pare-feu cuivre recuit',
+            torque: 'Vis de bride M6 : 6 Nm + 90° / Raccord HP M12 : 25 Nm',
+            role: `Pulvérise jusqu'à 5 injections par cycle (pré-injections, principale, post-injection FAP) à travers 7 micro-trous Ø 0,135 mm en 0,12 milliseconde.`,
             explodeVec: bankOutDir.clone().multiplyScalar(0.95),
             extractAxis: bankOutDir.clone(),
             extractDist: 0.22
@@ -4633,7 +5026,7 @@
             parentPartId: injRecord.id,
             material: 'Acier haute résistance 10.9',
             torque: '6 Nm + 90° (remplacement systématique)',
-            role: `Verrouille la bride de maintien et écrase la rondelle pare-feu en cuivre au fond du puits d'injecteur #${cs.num}.`,
+            role: `Verrouille la bride fourche et écrase la rondelle pare-feu en cuivre Ø 15×1,5 mm au fond du puits d'injecteur #${cs.num}.`,
             position: new THREE.Vector3(signX * 0.024, 0.032, 0),
             axis: new THREE.Vector3(0, 1, 0),
             scale: 0.9,
@@ -4689,61 +5082,111 @@
         const turboGrp = new THREE.Group();
         turboGrp.position.copy(TURBO_POS);
 
-        // Hot Cast-Iron Turbine Volute Snail (rear side)
+        // Hot Ni-Resist D5S Cast-Iron Turbine Volute Snail + 3-Bolt Triangular Exhaust Inlet Flange
         const turbineVolute = new THREE.Mesh(
-          new THREE.TorusGeometry(0.048, 0.023, 16, 28),
+          new THREE.TorusGeometry(0.048, 0.023, 18, 32),
           M.turbineHotIron
         );
         turbineVolute.position.z = -0.036;
         turboGrp.add(turbineVolute);
 
-        // Center bearing housing CHRA
-        const chra = new THREE.Mesh(cad.createChamferCylinder(0.028, 0.028, 0.068, 0.003, 20), M.darkAluminum);
+        // Finned CHRA Center Bearing Cartridge + Top High-Pressure Oil Banjo Feed Bolt
+        const chra = new THREE.Mesh(cad.createChamferCylinder(0.028, 0.028, 0.068, 0.003, 24), M.darkAluminum);
         chra.rotation.x = Math.PI / 2;
         turboGrp.add(chra);
+        for (const fz of [-0.014, 0.0, 0.014]) {
+          const coolRib = new THREE.Mesh(cad.createChamferCylinder(0.033, 0.033, 0.003, 0.0005, 24), M.darkAluminum);
+          coolRib.rotation.x = Math.PI / 2;
+          coolRib.position.z = fz;
+          turboGrp.add(coolRib);
+        }
+        const oilBanjo = new THREE.Mesh(cad.createChamferCylinder(0.007, 0.007, 0.016, 0.001, 6), M.goldAnodized);
+        oilBanjo.position.set(0, 0.034, 0);
+        turboGrp.add(oilBanjo);
 
-        // Cold Aluminum Compressor Volute Snail (front side, open intake mouth revealing spinning impeller!)
+        // 11 Pivoting VNT Variable Nozzle Guide Vanes & Unison Ring surrounding the Turbine Wheel!
+        const unisonRing = new THREE.Mesh(
+          cad.createChamferCylinder(0.041, 0.041, 0.006, 0.0008, 28, 0.031),
+          M.stainlessExhaust
+        );
+        unisonRing.rotation.x = Math.PI / 2;
+        unisonRing.position.z = -0.036;
+        turboGrp.add(unisonRing);
+        for (let v = 0; v < 11; v++) {
+          const va = (v / 11) * Math.PI * 2;
+          const vntVane = new THREE.Mesh(new THREE.BoxGeometry(0.0022, 0.012, 0.011), M.goldAnodized);
+          vntVane.position.set(Math.cos(va) * 0.034, Math.sin(va) * 0.034, -0.036);
+          vntVane.rotation.z = va + 0.68;
+          turboGrp.add(vntVane);
+        }
+
+        // Cold Aluminum Compressor Volute Snail + Tangential Boost Discharge Outlet
         const compVolute = new THREE.Mesh(
-          new THREE.TorusGeometry(0.052, 0.024, 16, 28),
+          new THREE.TorusGeometry(0.052, 0.024, 18, 32),
           M.castAluminum
         );
         compVolute.position.z = 0.036;
         turboGrp.add(compVolute);
 
+        const compOutlet = new THREE.Mesh(
+          cad.createChamferCylinder(0.021, 0.021, 0.048, 0.002, 18, 0.017),
+          M.castAluminum
+        );
+        compOutlet.position.set(0.052, 0.032, 0.036);
+        compOutlet.rotation.z = -0.45;
+        turboGrp.add(compOutlet);
+
         const compInletBell = new THREE.Mesh(
-          cad.createChamferCylinder(0.036, 0.032, 0.032, 0.002, 22, 0.027),
+          cad.createChamferCylinder(0.037, 0.032, 0.032, 0.002, 26, 0.027),
           M.castAluminum
         );
         compInletBell.rotation.x = Math.PI / 2;
         compInletBell.position.z = 0.056;
         turboGrp.add(compInletBell);
 
-        // Visible Spinning Billet Compressor & Turbine Dual Impeller Wheel!
+        // Visible Spinning 12-Blade Split-Inducer Billet Compressor & 11-Blade Inconel Turbine Rotor!
         const impellerRotor = new THREE.Group();
-        const hubShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.125, 12), M.machinedSteel);
+        const hubShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.128, 14), M.machinedSteel);
         hubShaft.rotation.x = Math.PI / 2;
         impellerRotor.add(hubShaft);
+        const noseNut = new THREE.Mesh(cad.createChamferCylinder(0.0045, 0.006, 0.010, 0.0008, 6), M.zincBolt);
+        noseNut.rotation.x = Math.PI / 2;
+        noseNut.position.z = 0.066;
+        impellerRotor.add(noseNut);
 
-        for (let b = 0; b < 9; b++) {
-          const a = (b / 9) * Math.PI * 2;
-          const cBlade = new THREE.Mesh(new THREE.BoxGeometry(0.002, 0.024, 0.018), M.machinedSteel);
-          cBlade.position.set(Math.cos(a) * 0.014, Math.sin(a) * 0.014, 0.052);
-          cBlade.rotation.z = a + 0.35;
-          cBlade.rotation.x = 0.4;
+        for (let b = 0; b < 12; b++) {
+          const a = (b / 12) * Math.PI * 2;
+          const isSplitter = b % 2 === 1;
+          const bladeH = isSplitter ? 0.020 : 0.025;
+          const bladeZ = isSplitter ? 0.049 : 0.053;
+          const cBlade = new THREE.Mesh(new THREE.BoxGeometry(0.0014, bladeH, isSplitter ? 0.014 : 0.019), M.machinedSteel);
+          cBlade.position.set(Math.cos(a) * (bladeH * 0.54), Math.sin(a) * (bladeH * 0.54), bladeZ);
+          cBlade.rotation.z = a + 0.38;
+          cBlade.rotation.x = 0.44;
           impellerRotor.add(cBlade);
-
-          const tBlade = new THREE.Mesh(new THREE.BoxGeometry(0.0022, 0.022, 0.016), M.stainlessExhaust);
-          tBlade.position.set(Math.cos(a) * 0.013, Math.sin(a) * 0.013, -0.048);
-          tBlade.rotation.z = a - 0.35;
+        }
+        for (let tb = 0; tb < 11; tb++) {
+          const ta = (tb / 11) * Math.PI * 2;
+          const tBlade = new THREE.Mesh(new THREE.BoxGeometry(0.0020, 0.023, 0.017), M.stainlessExhaust);
+          tBlade.position.set(Math.cos(ta) * 0.013, Math.sin(ta) * 0.013, -0.048);
+          tBlade.rotation.z = ta - 0.36;
           impellerRotor.add(tBlade);
         }
         turboGrp.add(impellerRotor);
         simHooks.turboRotor = impellerRotor;
 
-        // Electronic VGT Vane Actuator Hella/Garrett mounted beside CHRA
-        const vgtActuator = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.048, 0.046), M.blackComposite);
-        vgtActuator.position.set(-0.072, 0.048, 0.01);
+        // Electronic VGT Rotary Actuator Hella REA + Finned Aluminum Heat-Sink Lid + Chromed VNT Crank Rod
+        const vgtActuator = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.046, 0.046), M.blackComposite);
+        vgtActuator.position.set(-0.074, 0.048, 0.01);
         turboGrp.add(vgtActuator);
+        const reaCap = new THREE.Mesh(new THREE.BoxGeometry(0.054, 0.012, 0.048), M.castAluminum);
+        reaCap.position.set(-0.074, 0.075, 0.01);
+        turboGrp.add(reaCap);
+        const vgtLinkRod = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.058, 10), M.audiChrome);
+        vgtLinkRod.rotation.x = Math.PI / 2 - 0.35;
+        vgtLinkRod.rotation.z = -0.45;
+        vgtLinkRod.position.set(-0.052, 0.032, -0.016);
+        turboGrp.add(vgtLinkRod);
 
         // Twin Y-up-pipes feeding exhaust gas from Left & Right Cylinder Heads into Turbine
         for (const sx of [-1, 1]) {
@@ -4757,14 +5200,14 @@
 
         addPart(root, turboGrp, {
           id: 'garrett_vgt_turbo',
-          name: 'Turbocompresseur Garrett GTB1756VK à Géométrie Variable (VGT)',
-          nameEn: 'Garrett VGT variable geometry turbocharger in V valley',
+          name: 'Turbocompresseur Garrett GTB1756VK VGT (Roue Billet 6+6 Aubes, 11 Ailettes VNT & Actuateur Hella REA)',
+          nameEn: 'Garrett VGT variable geometry turbocharger split blades VNT vanes Hella actuator',
           oem: '059 145 721 F',
           system: 'turbo_exhaust',
           subAssembly: 'Admission & Suralimentation VGT',
-          material: 'Carter turbine fonte Ni-Resist D5S / Roue compresseur aluminium usiné',
-          torque: 'Écrous bride turbine cuivrés : 40 Nm',
-          role: 'Logé au cœur du V à 90° pour minimiser le temps de réponse ; ses ailettes directrices pilotées électroniquement génèrent jusqu\'à 2,4 bars absolus (jusqu\'à 210 000 tr/min).',
+          material: 'Carter turbine Ni-Resist D5S / Roue turbine Inconel 713C / Compresseur billet Al 2618',
+          torque: 'Écrous bride turbine cuivrés : 40 Nm / Banjo huile : 22 Nm',
+          role: 'Logé au cœur du V à 90° ; sa couronne de 11 ailettes directrices VNT pilotées par servomoteur Hella REA génère jusqu\'à 2,40 bars absolus (210 000 tr/min).',
           explodeVec: new THREE.Vector3(0, 0.62, -0.22)
         });
 
@@ -5190,25 +5633,43 @@
         priShaft.rotation.x = Math.PI / 2;
         priRotor.add(priShaft);
 
-        // Wet Multi-Plate Forward/Reverse Clutch Drum (Embrayage multidisque humide 7 disques)
+        // Wet Multi-Plate Forward/Reverse Clutch Pack: Outer Slotted Basket + 7 Interleaved Sintered-Bronze & Steel Friction Discs!
         const wetClutchDrum = new THREE.Mesh(
-          cad.createSprocketGeo(0.056, 0.020, 28, 0.052, 0.0025),
+          cad.createSprocketGeo(0.056, 0.044, 28, 0.052, 0.0025),
           M.goldAnodized
         );
         wetClutchDrum.position.z = 0.145;
         priRotor.add(wetClutchDrum);
+        for (let p = 0; p < 7; p++) {
+          const discPlate = new THREE.Mesh(
+            cad.createChamferCylinder(0.045, 0.045, 0.0032, 0.0004, 28, 0.021),
+            p % 2 === 0 ? M.copperCore : M.machinedSteel
+          );
+          discPlate.rotation.x = Math.PI / 2;
+          discPlate.position.z = 0.125 + p * 0.0064;
+          priRotor.add(discPlate);
+        }
 
-        // Planetary Reversing Ring Gear (Inversion Marche AV / Marche AR)
+        // Planetary Reversing Gearset (Ring Gear + Sun Gear + 3 Meshing Planet Pinions for Forward/Reverse!)
         const planetRing = new THREE.Mesh(
-          cad.createSprocketGeo(0.048, 0.026, 24, 0.026, 0.003),
+          cad.createSprocketGeo(0.048, 0.036, 28, 0.026, 0.003),
           M.forgedSteel
         );
         planetRing.position.z = 0.092;
         priRotor.add(planetRing);
+        for (let sp = 0; sp < 3; sp++) {
+          const pa = (sp / 3) * Math.PI * 2;
+          const planetPinion = new THREE.Mesh(
+            cad.createSprocketGeo(0.011, 0.004, 12, 0.020, 0.0018),
+            M.goldAnodized
+          );
+          planetPinion.position.set(Math.cos(pa) * 0.026, Math.sin(pa) * 0.026, 0.092);
+          priRotor.add(planetPinion);
+        }
 
         // Primary Variator Conical Sheaves (Fixed front cone + Hydraulically sliding rear cone!)
         const priFixedCone = new THREE.Mesh(
-          cad.createChamferCylinder(0.074, 0.022, 0.036, 0.002, 32),
+          cad.createChamferCylinder(0.074, 0.022, 0.036, 0.002, 36),
           M.machinedSteel
         );
         priFixedCone.rotation.x = Math.PI / 2;
@@ -5216,25 +5677,25 @@
         priRotor.add(priFixedCone);
 
         const priSlidingCone = new THREE.Mesh(
-          cad.createChamferCylinder(0.022, 0.074, 0.038, 0.002, 32),
+          cad.createChamferCylinder(0.022, 0.074, 0.038, 0.002, 36),
           M.forgedSteel
         );
         priSlidingCone.rotation.x = Math.PI / 2;
         priSlidingCone.position.z = -0.072; // dynamically slides along Z with CVT ratio!
         priRotor.add(priSlidingCone);
 
-        // 2. Secondary Output Variator Shaft + Opposing Conical Sheaves + Parking Lock Gear
+        // 2. Secondary Output Variator Shaft + Opposing Conical Sheaves + Torque-Sensor Cylinder + Parking Lock Gear
         const secRotor = new THREE.Group();
         secRotor.position.set(0, -0.048, -0.03);
         const secShaft = new THREE.Mesh(
-          cad.createChamferCylinder(0.016, 0.016, 0.50, 0.002, 18),
+          cad.createChamferCylinder(0.016, 0.016, 0.50, 0.002, 20),
           M.machinedSteel
         );
         secShaft.rotation.x = Math.PI / 2;
         secRotor.add(secShaft);
 
         const secFixedCone = new THREE.Mesh(
-          cad.createChamferCylinder(0.022, 0.076, 0.036, 0.002, 32),
+          cad.createChamferCylinder(0.022, 0.076, 0.036, 0.002, 36),
           M.machinedSteel
         );
         secFixedCone.rotation.x = Math.PI / 2;
@@ -5242,12 +5703,21 @@
         secRotor.add(secFixedCone);
 
         const secSlidingCone = new THREE.Mesh(
-          cad.createChamferCylinder(0.076, 0.022, 0.038, 0.002, 32),
+          cad.createChamferCylinder(0.076, 0.022, 0.038, 0.002, 36),
           M.forgedSteel
         );
         secSlidingCone.rotation.x = Math.PI / 2;
         secSlidingCone.position.z = -0.016; // dynamically slides opposite to priSlidingCone!
         secRotor.add(secSlidingCone);
+
+        // Hydraulic Torque-Sensor Cam Drum behind Secondary Sheave (Capteur hydromécanique de couple Multitronic)
+        const torqueSensorCam = new THREE.Mesh(
+          cad.createChamferCylinder(0.044, 0.044, 0.032, 0.003, 24),
+          M.darkAluminum
+        );
+        torqueSensorCam.rotation.x = Math.PI / 2;
+        torqueSensorCam.position.z = -0.115;
+        secRotor.add(torqueSensorCam);
 
         // Notched Parking Lock Wheel on Secondary Shaft (Roue de blocage Parking P)
         const parkLockWheel = new THREE.Mesh(
@@ -5265,15 +5735,17 @@
         finalPinion.position.z = 0.21;
         secRotor.add(finalPinion);
 
-        // 3. Animated LuK Rocker-Pin Steel Variator Chain Belt (Chaîne à axes berceaux LuK 0AW 331 301 B)
+        // 3. Animated LuK Rocker-Pin Steel Variator Chain Belt (Chaîne à 1 025 maillons & 75 axes berceaux LuK 0AW 331 301 B) + Twin Oil-Spray Dampening Guides
         const cvtChainTex = cad.createChainTexture();
-        cvtChainTex.repeat.set(16, 2);
+        cvtChainTex.repeat.set(18, 2);
         simHooks.chainTextures.push(cvtChainTex);
         const cvtChainMat = new THREE.MeshStandardMaterial({
-          color: 0xd4dbe6,
+          color: 0xd8e0ec,
           metalness: 0.92,
-          roughness: 0.22,
-          map: cvtChainTex
+          roughness: 0.20,
+          map: cvtChainTex,
+          bumpMap: cvtChainTex,
+          bumpScale: 0.002
         });
         const cvtChainCurve = new THREE.CatmullRomCurve3([
           new THREE.Vector3(0.048, 0.040, -0.072),
@@ -5284,11 +5756,17 @@
           new THREE.Vector3(0.052, -0.048, -0.072)
         ], true);
         const cvtChainMesh = new THREE.Mesh(
-          new THREE.TubeGeometry(cvtChainCurve, 56, 0.0135, 8, true),
+          new THREE.TubeGeometry(cvtChainCurve, 64, 0.014, 10, true),
           cvtChainMat
         );
-        cvtChainMesh.scale.set(1.0, 1.0, 1.35);
+        cvtChainMesh.scale.set(1.0, 1.0, 1.38);
         gearsetGrp.add(cvtChainMesh);
+
+        for (const gx of [-0.064, 0.064]) {
+          const chainGuide = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.078, 0.030), M.blackComposite);
+          chainGuide.position.set(gx, -0.004, -0.072);
+          gearsetGrp.add(chainGuide);
+        }
 
         // 4. Animated Mechanical Parking Lock Pawl (Cliquet de verrouillage Parking 'P')
         const parkPawlPivot = new THREE.Group();
@@ -5301,15 +5779,33 @@
         parkPawlPivot.add(pawlArm, pawlTooth);
         gearsetGrp.add(parkPawlPivot);
 
-        // 5. Front Differential Helical Ring Gear (Couronne de différentiel avant à Z = +0.23)
+        // 5. Front Differential Helical Ring Gear + Open Carrier Cage + 4 Bevel Spider Gears (Couronne & Satellites de différentiel AV MLB)
         const diffRingRotor = new THREE.Group();
         diffRingRotor.position.set(0.03, -0.05, 0.23);
         const diffCrown = new THREE.Mesh(
-          cad.createSprocketGeo(0.084, 0.038, 38, 0.026, 0.0045),
+          cad.createSprocketGeo(0.084, 0.042, 38, 0.024, 0.0045),
           M.forgedSteel
         );
         diffCrown.rotation.y = Math.PI / 2;
         diffRingRotor.add(diffCrown);
+
+        const diffCage = new THREE.Mesh(
+          cad.createChamferCylinder(0.044, 0.044, 0.062, 0.004, 20, 0.032),
+          M.castAluminum
+        );
+        diffCage.rotation.z = Math.PI / 2;
+        diffRingRotor.add(diffCage);
+
+        for (let sg = 0; sg < 4; sg++) {
+          const sa = (sg / 4) * Math.PI * 2;
+          const spider = new THREE.Mesh(
+            cad.createChamferCylinder(0.010, 0.018, 0.014, 0.001, 14),
+            M.goldAnodized
+          );
+          spider.position.set(0, Math.sin(sa) * 0.022, Math.cos(sa) * 0.022);
+          spider.rotation.x = -sa;
+          diffRingRotor.add(spider);
+        }
 
         gearsetGrp.add(priRotor, secRotor, diffRingRotor);
         simHooks.gearboxNodes = {
@@ -10111,13 +10607,17 @@
         const mySeq = this.loadSeqId;
         this.currentBlueprint = bp;
         this.fasteners.initDefinitions();
-        this.simHooks = this.currentBlueprint.build({
-          root: this.vehicleRoot,
-          registry: this.registry,
-          cad: this.cad,
-          flows: this.flows,
-          fasteners: this.fasteners
-        });
+        try {
+          this.simHooks = this.currentBlueprint.build({
+            root: this.vehicleRoot,
+            registry: this.registry,
+            cad: this.cad,
+            flows: this.flows,
+            fasteners: this.fasteners
+          });
+        } catch (buildErr) {
+          console.error('[3Dmotor] VehicleBlueprint build error:', buildErr);
+        }
         this.fasteners.finalize();
 
         const meta = this.simHooks?.engineMeta;

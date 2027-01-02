@@ -786,12 +786,21 @@ def generate_audi_a5_coupe_glb():
     fb_parts.append(make_box_t3d("sline_grille_badge", (-0.23, 0.565, 2.276), (0.058, 0.020, 0.012), M["GTI_RED"], bevel_width=0.002))
     fb_parts.append(make_box_t3d("sline_splitter", (0.0, 0.168, 2.284), (0.88, 0.024, 0.072), M["PLATINUM_GREY"], bevel_width=0.005))
 
-    # Deep Side S-Line Fog Intakes + Horizontal Chrome Fins + Fog Projectors
+    # Deep Side S-Line Fog Intakes + Honeycomb Grille Ribs + Horizontal Chrome Fins + Fog Projectors
     for sx in (-1, 1):
         fb_parts.append(make_box_t3d(f"fog_back_{sx}", (sx * 0.61, 0.285, 2.165), (0.29, 0.14, 0.028), M["BLACK_TRIM"], rot_t3d=(0, -sx * 0.22, 0)))
+        for fg_y in (0.245, 0.325):
+            fb_parts.append(make_box_t3d(f"fog_hgrid_{sx}_{fg_y}", (sx * 0.61, fg_y, 2.182), (0.26, 0.005, 0.018), M["GLOSS_BLACK"], rot_t3d=(0, -sx * 0.22, 0)))
         fb_parts.append(make_box_t3d(f"fog_bar_{sx}", (sx * 0.61, 0.285, 2.192), (0.27, 0.010, 0.025), M["CHROME"], rot_t3d=(0, -sx * 0.22, 0)))
         fb_parts.append(make_torus_ring_t3d(f"fog_ring_{sx}", (sx * 0.62, 0.285, 2.198), 0.036, 0.005, "Z", M["CHROME"]))
         fb_parts.append(make_cyl_t3d(f"fog_lens_{sx}", (sx * 0.62, 0.285, 2.192), 0.031, 0.031, 0.016, axis="Z", segments=24, mat=M["GLASS_CLEAR"]))
+        # Telescopic Bi-Xenon High-Pressure Headlight Washer Flap (Lave-phare haute pression)
+        fb_parts.append(make_box_t3d(f"hl_wash_{sx}", (sx * 0.56, 0.548, 2.212), (0.064, 0.024, 0.008), M["BODY_PAINT"], bevel_width=0.002, rot_t3d=(0.25, -sx * 0.22, 0)))
+
+    # 4 Ultrasonic Front Park Distance Control (PDC) Sensors + Right Tow-Eye Cover Cap
+    for idx, (px, py, pz) in enumerate([(-0.71, 0.455, 2.155), (-0.27, 0.445, 2.288), (0.27, 0.445, 2.288), (0.71, 0.455, 2.155)]):
+        fb_parts.append(make_cyl_t3d(f"pdc_f_{idx}", (px, py, pz), 0.0095, 0.0095, 0.008, axis="Z", segments=16, mat=M["DARK_ALU"]))
+    fb_parts.append(make_cyl_t3d("tow_cap_f", (-0.44, 0.415, 2.268), 0.022, 0.022, 0.007, axis="Z", segments=20, mat=M["BODY_PAINT"], bevel_width=0.0015))
 
     # 4 Interlocking 3D Chrome Audi Rings on Upper Singleframe
     for r in range(4):
@@ -911,18 +920,27 @@ def generate_audi_a5_coupe_glb():
             boundary_crease=0.96,
             expected_normal_t3d=(sx, 0.08, 0.0),
         )
-        # Flared Audi S-Line lower rocker door blade
+        # Flared Audi S-Line lower rocker door blade + lower EPDM acoustic weatherstrip seal
         blade = make_box_t3d(f"door_blade_{side}", (sx * 0.868, 0.212, 0.18), (0.036, 0.052, 1.390), M["BODY_PAINT"], bevel_width=0.006)
-        # Recessed handle pocket + sculpted pull door handle
+        d_seal = make_box_t3d(f"door_seal_{side}", (sx * 0.838, 0.186, 0.18), (0.014, 0.012, 1.380), M["RUBBER_TIRE"], bevel_width=0.002)
+        # Brushed aluminum S-Line door sill scuff plate & red S-Line emblem on inner threshold
+        sill_pl = make_box_t3d(f"door_sill_{side}", (sx * 0.785, 0.198, 0.18), (0.054, 0.006, 0.880), M["ALLOY_RIM"], bevel_width=0.0015)
+        sill_em = make_box_t3d(f"door_slem_{side}", (sx * 0.785, 0.202, 0.22), (0.022, 0.004, 0.075), M["GTI_RED"], bevel_width=0.001)
+        # Recessed handle pocket + sculpted pull door handle + upper chrome trim strip
         hdl_cup = make_box_t3d(f"door_hcup_{side}", (sx * 0.878, 0.725, -0.26), (0.012, 0.036, 0.135), M["DARK_ALU"], bevel_width=0.004)
         handle = make_box_t3d(f"door_hdl_{side}", (sx * 0.896, 0.725, -0.26), (0.022, 0.024, 0.185), M["BODY_PAINT"], bevel_width=0.007)
+        hdl_chr = make_box_t3d(f"door_hchr_{side}", (sx * 0.904, 0.735, -0.26), (0.008, 0.005, 0.165), M["CHROME"], bevel_width=0.0015)
         # Aerodynamic Audi B8 Wing Mirror + Stalk + Mirror Glass + Live Blinking LED Strip!
         m_base = make_box_t3d(f"mir_bas_{side}", (sx * 0.765, 0.895, 0.72), (0.036, 0.065, 0.12), M["BLACK_TRIM"], bevel_width=0.005)
         m_stalk = make_box_t3d(f"mir_stk_{side}", (sx * 0.835, 0.908, 0.69), (0.095, 0.028, 0.052), M["BLACK_TRIM"], bevel_width=0.005)
         m_cap = make_box_t3d(f"mir_cap_{side}", (sx * 0.935, 0.942, 0.675), (0.148, 0.092, 0.112), M["BODY_PAINT"], bevel_width=0.028)
         m_led = make_box_t3d(f"mir_led_{side}", (sx * 0.955, 0.942, 0.728), (0.118, 0.011, 0.016), M["TURN_LED"], bevel_width=0.002)
         m_glass = make_box_t3d(f"mir_gls_{side}", (sx * 0.935, 0.942, 0.618), (0.126, 0.074, 0.008), M["CHROME"])
-        join_into_single_part(f"body_coupe_door_{side}", [d_obj, blade, hdl_cup, handle, m_base, m_stalk, m_cap, m_led, m_glass])
+        door_pieces = [d_obj, blade, d_seal, sill_pl, sill_em, hdl_cup, handle, hdl_chr, m_base, m_stalk, m_cap, m_led, m_glass]
+        if sx == 1:
+            # Driver-side (LHD) mechanical emergency lock cylinder bezel
+            door_pieces.append(make_cyl_t3d("door_lock_l", (sx * 0.898, 0.725, -0.376), 0.010, 0.010, 0.016, axis="X", segments=16, mat=M["CHROME"], bevel_width=0.0015))
+        join_into_single_part(f"body_coupe_door_{side}", door_pieces)
 
     # --------------------------------------------------------------------------
     # 6. body_coupe_roof_quarters — Fastback Coupé Roof, Tapered A/C Pillars,
@@ -1048,11 +1066,23 @@ def generate_audi_a5_coupe_glb():
     bake_and_remove_cutters([rb_obj, diffuser], [r_arch_l, r_arch_r, exh_cut])
 
     rear_plate = make_box_t3d("rear_plate", (0.0, 0.795, -2.334), (0.52, 0.112, 0.014), M["GLOSS_BLACK"], bevel_width=0.003)
+    trunk_sw = make_box_t3d("trunk_switch", (0.0, 0.858, -2.328), (0.078, 0.012, 0.016), M["BLACK_TRIM"], bevel_width=0.002)
+    plate_led_l = make_box_t3d("plate_led_l", (0.145, 0.858, -2.328), (0.036, 0.008, 0.014), M["DRL_LED"], bevel_width=0.001)
+    plate_led_r = make_box_t3d("plate_led_r", (-0.145, 0.858, -2.328), (0.036, 0.008, 0.014), M["DRL_LED"], bevel_width=0.001)
     badge_a5 = make_box_t3d("badge_a5", (0.44, 0.865, -2.312), (0.068, 0.024, 0.008), M["CHROME"], bevel_width=0.002)
     badge_tdi = make_box_t3d("badge_27tdi", (-0.42, 0.865, -2.312), (0.105, 0.022, 0.008), M["CHROME"], bevel_width=0.002)
     diff_blade = make_box_t3d("diff_blade", (0.0, 0.212, -2.338), (1.04, 0.010, 0.020), M["CHROME"], bevel_width=0.002)
 
-    rear_parts = [trunk_obj, rb_obj, diffuser, rear_plate, badge_a5, badge_tdi, diff_blade]
+    rear_parts = [trunk_obj, rb_obj, diffuser, rear_plate, trunk_sw, plate_led_l, plate_led_r, badge_a5, badge_tdi, diff_blade]
+    # 4 Rear Ultrasonic Park Distance Control (PDC) Sensors + Right Rear Tow-Eye Cap
+    for idx, (px, py, pz) in enumerate([(-0.68, 0.545, -2.228), (-0.26, 0.535, -2.348), (0.26, 0.535, -2.348), (0.68, 0.545, -2.228)]):
+        rear_parts.append(make_cyl_t3d(f"pdc_r_{idx}", (px, py, pz), 0.0095, 0.0095, 0.008, axis="Z", segments=16, mat=M["DARK_ALU"]))
+    rear_parts.append(make_cyl_t3d("tow_cap_r", (-0.46, 0.445, -2.332), 0.021, 0.021, 0.007, axis="Z", segments=20, mat=M["BODY_PAINT"], bevel_width=0.0015))
+    # Authentic Audi A5 2.7 V6 TDI Twin Left Ø 80 mm Rolled Chrome Exhaust Tailpipes with Dark Inner Bores
+    for ti, tx in enumerate((0.395, 0.485)):
+        rear_parts.append(make_cyl_t3d(f"tdi_tip_out_{ti}", (tx, 0.235, -2.295), 0.0385, 0.0385, 0.132, axis="Z", segments=28, mat=M["CHROME"], bevel_width=0.0025))
+        rear_parts.append(make_torus_ring_t3d(f"tdi_tip_lip_{ti}", (tx, 0.235, -2.359), 0.036, 0.0035, "Z", M["CHROME"]))
+        rear_parts.append(make_cyl_t3d(f"tdi_tip_in_{ti}", (tx, 0.235, -2.304), 0.0325, 0.0325, 0.118, axis="Z", segments=24, mat=M["FELT_LINER"]))
     for r in range(4):
         rear_parts.append(make_torus_ring_t3d(f"audi_ring_r_{r}", ((r - 1.5) * 0.038, 0.885, -2.328), 0.026, 0.0045, "Z", M["CHROME"]))
     join_into_single_part("rear_trunk_bumper_diffuser", rear_parts)
@@ -1197,7 +1227,92 @@ def generate_audi_a5_coupe_glb():
     join_into_single_part("v6_tdi_acoustic_cover", cov_parts)
 
     # --------------------------------------------------------------------------
-    # 12. Left & Right 18" Audi S-Line 5-Twin-Spoke Concave Alloy Wheels
+    # 12. mlb_platform_chassis — Audi B8 MLB Structural Platform (UHSS Frame
+    #     Rails, Extruded Aluminum Crash Beams, Die-Cast AlSi10Mg Front Subframe
+    #     8K0 399 315 G, Cast Strut Towers, Ribbed Floorpan & Rear Axle Carrier)
+    # --------------------------------------------------------------------------
+    mlb_parts = []
+    for side_lbl, sx in (("l", 1), ("r", -1)):
+        # Hydroformed UHSS Longitudinal Frame Rails (Longerons principaux avant -> arrière)
+        rail_pts = [
+            (sx * 0.45, 0.435, 2.04),
+            (sx * 0.45, 0.415, 1.42),
+            (sx * 0.50, 0.235, 0.82),
+            (sx * 0.50, 0.215, -0.82),
+            (sx * 0.46, 0.365, -1.38),
+            (sx * 0.45, 0.445, -2.08),
+        ]
+        mlb_parts.append(make_tube_curve_t3d(f"mlb_rail_{side_lbl}", rail_pts, 0.033, M["DARK_ALU"], cyclic=False, res_u=16))
+
+        # Inner Structural Box Rocker Sills (Bas de caisse structurels UHSS)
+        mlb_parts.append(make_box_t3d(f"mlb_sill_{side_lbl}", (sx * 0.755, 0.225, 0.0), (0.072, 0.092, 1.80), M["DARK_ALU"], bevel_width=0.006))
+
+        # Front & Rear Octagonal Aluminum Crash-Boxes
+        mlb_parts.append(make_box_t3d(f"mlb_fcsh_{side_lbl}", (sx * 0.45, 0.435, 2.09), (0.080, 0.090, 0.14), M["CAST_ALU"], bevel_width=0.005))
+        mlb_parts.append(make_box_t3d(f"mlb_rcsh_{side_lbl}", (sx * 0.45, 0.445, -2.14), (0.080, 0.090, 0.14), M["CAST_ALU"], bevel_width=0.005))
+
+        # Die-Cast AlSi10Mg MLB Front 5-Link Shock-Absorber Strut Domes + Upper Link Clevis Ears + Firewall Brace
+        mlb_parts.append(make_cyl_t3d(f"mlb_dome_{side_lbl}", (sx * 0.49, 0.585, 1.365), 0.086, 0.074, 0.35, axis="Y", segments=24, mat=M["CAST_ALU"], bevel_width=0.006))
+        mlb_parts.append(make_box_t3d(f"mlb_ucf_{side_lbl}", (sx * 0.455, 0.58, 1.495), (0.044, 0.038, 0.042), M["CAST_ALU"], bevel_width=0.003))
+        mlb_parts.append(make_box_t3d(f"mlb_ucr_{side_lbl}", (sx * 0.455, 0.58, 1.255), (0.044, 0.038, 0.042), M["CAST_ALU"], bevel_width=0.003))
+        mlb_parts.append(make_tube_curve_t3d(f"mlb_brc_{side_lbl}", [(sx * 0.49, 0.755, 1.365), (sx * 0.36, 0.77, 1.14), (sx * 0.22, 0.78, 0.90)], 0.012, M["ALLOY_RIM"], cyclic=False, res_u=8))
+
+        # Electro-Hydraulic V6 TDI Engine Mounts (8K0 199 381) + Subframe Vertical Chassis Towers + Lower 5-Link Clevises
+        mlb_parts.append(make_cyl_t3d(f"mlb_emnt_{side_lbl}", (sx * 0.27, 0.295, 1.52), 0.046, 0.040, 0.11, axis="Y", segments=20, mat=M["BLACK_TRIM"], bevel_width=0.004))
+        mlb_parts.append(make_cyl_t3d(f"mlb_sfp1_{side_lbl}", (sx * 0.37, 0.32, 1.60), 0.030, 0.025, 0.18, axis="Y", segments=16, mat=M["CAST_ALU"]))
+        mlb_parts.append(make_cyl_t3d(f"mlb_sfp2_{side_lbl}", (sx * 0.37, 0.32, 1.15), 0.030, 0.025, 0.18, axis="Y", segments=16, mat=M["CAST_ALU"]))
+        mlb_parts.append(make_box_t3d(f"mlb_lcf_{side_lbl}", (sx * 0.34, 0.24, 1.395), (0.048, 0.038, 0.050), M["CAST_ALU"], bevel_width=0.003))
+        mlb_parts.append(make_box_t3d(f"mlb_lcr_{side_lbl}", (sx * 0.32, 0.245, 1.135), (0.048, 0.038, 0.050), M["CAST_ALU"], bevel_width=0.003))
+
+        # Stamped Steel Floorpan Bays + 3 Longitudinal Stiffening Beads
+        mlb_parts.append(make_box_t3d(f"mlb_flr_{side_lbl}", (sx * 0.43, 0.188, -0.04), (0.60, 0.016, 1.76), M["DARK_ALU"], bevel_width=0.003))
+        for bi in range(3):
+            mlb_parts.append(make_box_t3d(f"mlb_rib_{side_lbl}_{bi}", (sx * (0.27 + bi * 0.14), 0.198, -0.04), (0.026, 0.010, 1.64), M["PLATINUM_GREY"], bevel_width=0.002))
+
+        # Rear Subframe Bonded Rubber-Metal Bushings + Inboard Trapezoidal Arm Pickups
+        mlb_parts.append(make_cyl_t3d(f"mlb_rb1_{side_lbl}", (sx * 0.38, 0.305, -1.24), 0.028, 0.028, 0.11, axis="Y", segments=16, mat=M["CAST_ALU"]))
+        mlb_parts.append(make_cyl_t3d(f"mlb_rb2_{side_lbl}", (sx * 0.38, 0.305, -1.52), 0.028, 0.028, 0.11, axis="Y", segments=16, mat=M["CAST_ALU"]))
+        mlb_parts.append(make_box_t3d(f"mlb_rl1_{side_lbl}", (sx * 0.26, 0.25, -1.295), (0.046, 0.036, 0.048), M["PLATINUM_GREY"], bevel_width=0.003))
+        mlb_parts.append(make_box_t3d(f"mlb_rl2_{side_lbl}", (sx * 0.26, 0.25, -1.495), (0.046, 0.036, 0.048), M["PLATINUM_GREY"], bevel_width=0.003))
+
+    # Front & Rear Curved Extruded Aluminum Crash Cross-Beams
+    mlb_parts.append(make_tube_curve_t3d(
+        "mlb_f_beam",
+        [(-0.58, 0.435, 2.13), (-0.30, 0.435, 2.185), (0.0, 0.435, 2.202), (0.30, 0.435, 2.185), (0.58, 0.435, 2.13)],
+        0.030, M["ALLOY_RIM"], cyclic=False, res_u=12
+    ))
+    mlb_parts.append(make_tube_curve_t3d(
+        "mlb_r_beam",
+        [(-0.58, 0.445, -2.19), (-0.30, 0.445, -2.235), (0.0, 0.445, -2.250), (0.30, 0.445, -2.235), (0.58, 0.445, -2.19)],
+        0.030, M["ALLOY_RIM"], cyclic=False, res_u=12
+    ))
+
+    # Die-Cast Hollow AlSi10Mg Front Engine & Suspension Subframe Cradle (Berceau aluminium MLB 8K0 399 315 G)
+    mlb_parts.append(make_tube_curve_t3d(
+        "mlb_subf_f",
+        [(-0.34, 0.225, 1.64), (0.34, 0.225, 1.64), (0.35, 0.225, 1.38), (0.32, 0.225, 1.12), (-0.32, 0.225, 1.12), (-0.35, 0.225, 1.38)],
+        0.024, M["CAST_ALU"], cyclic=True, res_u=12
+    ))
+    mlb_parts.append(make_box_t3d("mlb_subf_web", (0.0, 0.222, 1.38), (0.64, 0.022, 0.26), M["CAST_ALU"], bevel_width=0.004))
+
+    # Transverse Seat-Mount Crossmembers, Central Transmission/Exhaust Tunnel & Front Firewall Bulkhead
+    for ci, cz in enumerate((0.26, -0.34)):
+        mlb_parts.append(make_box_t3d(f"mlb_xm_{ci}", (0.0, 0.212, cz), (1.44, 0.036, 0.064), M["DARK_ALU"], bevel_width=0.004))
+    mlb_parts.append(make_box_t3d("mlb_tunnel", (0.0, 0.275, -0.04), (0.26, 0.175, 1.84), M["DARK_ALU"], bevel_width=0.032))
+    mlb_parts.append(make_box_t3d("mlb_firewall", (0.0, 0.52, 0.89), (1.40, 0.56, 0.024), M["DARK_ALU"], bevel_width=0.004))
+
+    # Rear Multi-Link Tubular Steel Axle Carrier Subframe (Berceau arrière multibras 8K0 505 235)
+    mlb_parts.append(make_tube_curve_t3d(
+        "mlb_subf_r",
+        [(-0.36, 0.25, -1.24), (0.36, 0.25, -1.24), (0.38, 0.25, -1.52), (-0.38, 0.25, -1.52)],
+        0.022, M["PLATINUM_GREY"], cyclic=True, res_u=12
+    ))
+    mlb_parts.append(make_box_t3d("mlb_subf_rxm", (0.0, 0.25, -1.38), (0.68, 0.026, 0.075), M["PLATINUM_GREY"], bevel_width=0.004))
+
+    join_into_single_part("mlb_platform_chassis", mlb_parts)
+
+    # --------------------------------------------------------------------------
+    # 13. Left & Right 18" Audi S-Line 5-Twin-Spoke Concave Alloy Wheels
     # --------------------------------------------------------------------------
     build_sline_5twin_wheel("wheel_sline_left", 1, M)
     build_sline_5twin_wheel("wheel_sline_right", -1, M)
